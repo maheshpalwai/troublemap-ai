@@ -1,0 +1,420 @@
+
+[
+  {
+    "id": "TM-EVAL-001",
+    "query": "Which database does Nexora Cloud use, and what is the configured maximum API connection pool size per instance?",
+    "question_type": "direct_lookup",
+    "expected_answer": "Nexora Cloud uses PostgreSQL 16. The configured maximum API connection pool size is 20 connections per instance.",
+    "relevant_document_ids": ["NEX-ARCH-001", "DB-001"],
+    "answerable": true,
+    "expected_key_facts": ["PostgreSQL 16", "20 connections per API instance"]
+  },
+  {
+    "id": "TM-EVAL-002",
+    "query": "What is the difference between HTTP 401 and HTTP 403 in Nexora Cloud?",
+    "question_type": "direct_lookup",
+    "expected_answer": "HTTP 401 indicates an authentication problem, such as an invalid or expired token. HTTP 403 indicates that authentication succeeded but the authenticated identity is not authorized to access the requested resource.",
+    "relevant_document_ids": ["AUTH-001", "API-001"],
+    "answerable": true,
+    "expected_key_facts": ["401 means authentication failure", "403 means authorization failure"]
+  },
+  {
+    "id": "TM-EVAL-003",
+    "query": "Why might an API return 503 even when the application containers are running?",
+    "question_type": "semantic",
+    "expected_answer": "Running containers are not necessarily ready to receive traffic. If readiness probes fail, Kubernetes may exclude pods from service endpoints. The ingress controller can then have too few healthy upstream endpoints and return HTTP 503.",
+    "relevant_document_ids": ["NEX-ARCH-001", "DEPLOY-001", "API-001", "INC-001"],
+    "answerable": true,
+    "expected_key_facts": ["Running does not mean ready", "Readiness probes", "Service endpoints", "Ingress availability"]
+  },
+  {
+    "id": "TM-EVAL-004",
+    "query": "Our API latency is increasing and database connection acquisition is timing out, but PostgreSQL is reachable. What could explain this?",
+    "question_type": "troubleshooting",
+    "expected_answer": "PostgreSQL connection pool saturation is a likely explanation. API instances may have exhausted their available connections, causing requests to wait until the configured connection acquisition timeout. Investigate pool utilization, concurrent database requests, slow queries, and connection usage across instances. PostgreSQL being reachable does not rule out pool saturation.",
+    "relevant_document_ids": ["DB-001", "API-001", "INC-002", "MON-001"],
+    "answerable": true,
+    "expected_key_facts": ["Connection pool saturation", "20 connections per instance", "5-second connection timeout", "PostgreSQL can remain available"]
+  },
+  {
+    "id": "TM-EVAL-005",
+    "query": "What caused the API 503 incident on November 18, 2026?",
+    "question_type": "direct_lookup",
+    "expected_answer": "The incident was caused by application startup database connection initialization taking longer than the Kubernetes readiness probe's initial delay. Pods were running but not ready, leaving the ingress controller with fewer healthy endpoints. PostgreSQL availability and connection pool exhaustion were not the root cause.",
+    "relevant_document_ids": ["INC-001", "DEPLOY-001", "NEX-ARCH-001"],
+    "answerable": true,
+    "expected_key_facts": ["Readiness configuration", "Startup database initialization", "Pods running but not ready", "Database connection pool exhaustion was not the cause"]
+  },
+  {
+    "id": "TM-EVAL-006",
+    "query": "Users are receiving HTTP 401 after JWT key rotation. Some API instances accept the tokens while others reject them. What should we investigate?",
+    "question_type": "multi_document",
+    "expected_answer": "Investigate inconsistent JWT verification key configuration across API instances. The authentication service may be signing tokens with a new key while some API instances still use an outdated verification key. Check key-version consistency, signature validation logs, and the recent rotation procedure. Do not assume the tokens are expired without validating that hypothesis.",
+    "relevant_document_ids": ["AUTH-001", "INC-003", "DEPLOY-001", "MON-001"],
+    "answerable": true,
+    "expected_key_facts": ["Signing and verification key mismatch", "Inconsistent API instance configuration", "JWT signature validation failures", "Check key rotation"]
+  },
+  {
+    "id": "TM-EVAL-007",
+    "query": "Our background jobs are accumulating in the queue, but Redis is healthy. What should we investigate next?",
+    "question_type": "multi_document",
+    "expected_answer": "Investigate worker availability and processing capacity. Check worker pod readiness, restart history, queue depth, oldest-job age, worker logs, execution duration, and downstream dependencies such as PostgreSQL. A healthy Redis service does not prove that workers are available or processing jobs.",
+    "relevant_document_ids": ["WORKER-001", "REDIS-001", "NEX-ARCH-001", "MON-001"],
+    "answerable": true,
+    "expected_key_facts": ["Worker availability", "Pod readiness", "Queue depth and oldest-job age", "Worker logs", "Downstream dependencies"]
+  },
+  {
+    "id": "TM-EVAL-008",
+    "query": "Can we flush Redis to resolve stale API responses?",
+    "question_type": "troubleshooting",
+    "expected_answer": "Flushing Redis should not be the first troubleshooting action. First identify the affected cache key, compare its value with the PostgreSQL source-of-truth record, and inspect expiration and invalidation behavior. A cache flush requires authorization and may cause a sudden increase in PostgreSQL traffic.",
+    "relevant_document_ids": ["REDIS-001", "DB-001", "SOP-001"],
+    "answerable": true,
+    "expected_key_facts": ["Identify affected cache key", "Verify PostgreSQL source of truth", "Inspect expiration and invalidation", "Cache flush requires authorization", "Potential database traffic increase"]
+  },
+  {
+    "id": "TM-EVAL-009",
+    "query": "What is the exact production Redis memory limit configured for Nexora Cloud?",
+    "question_type": "insufficient_evidence",
+    "expected_answer": "The available documentation does not specify an exact production Redis memory limit. The Redis guide recommends checking configured memory limits and current utilization, but it does not provide a numeric production configuration.",
+    "relevant_document_ids": ["REDIS-001"],
+    "answerable": false,
+    "expected_key_facts": ["Exact production memory limit is not documented", "Do not invent a numeric value"]
+  },
+  {
+    "id": "TM-EVAL-010",
+    "query": "An API pod restarted and users received intermittent 503 responses. Does this prove that the pod was terminated because of an out-of-memory condition?",
+    "question_type": "insufficient_evidence",
+    "expected_answer": "No. A pod restart and HTTP 503 responses alone do not prove an out-of-memory condition. Engineers must inspect the container termination reason, Kubernetes events, memory metrics, and application logs. An OOMKilled event is evidence of an out-of-memory termination. Other causes of pod restarts must also be considered.",
+    "relevant_document_ids": ["INC-004", "MON-001", "NEX-ARCH-001"],
+    "answerable": false,
+    "expected_key_facts": ["Restart is not proof of OOM", "Inspect termination reason", "Check Kubernetes events and memory metrics", "OOMKilled indicates out-of-memory termination"]
+  }
+,   
+{
+  "id": "TM-EVAL-011",
+  "query": "How many PostgreSQL connections could five API instances theoretically consume using their configured maximum connection pools?",
+  "question_type": "multi_document",
+  "expected_answer": "Each API instance has a maximum configured connection pool size of 20. Five instances could therefore consume up to 100 connections through their application pools. This is not the total PostgreSQL connection capacity because other services and administrative connections may also use connections.",
+  "relevant_document_ids": ["NEX-ARCH-001", "DB-001", "INC-002"],
+  "answerable": true,
+  "expected_key_facts": ["20 connections per instance", "Five instances", "100 theoretical application connections", "Other consumers also use connections"]
+},
+{
+  "id": "TM-EVAL-012",
+  "query": "After deployment, API pods are running but ingress has fewer healthy endpoints. What should the engineer check?",
+  "question_type": "troubleshooting",
+  "expected_answer": "Check Kubernetes readiness probe results, pod readiness status, deployment rollout status, application startup logs, and Kubernetes service endpoints. Running containers may still be excluded from traffic when they are not ready. Review the deployment runbook before applying remediation.",
+  "relevant_document_ids": ["DEPLOY-001", "NEX-ARCH-001", "INC-001", "SOP-001"],
+  "answerable": true,
+  "expected_key_facts": ["Readiness probes", "Pod readiness", "Service endpoints", "Startup logs", "Deployment rollout"]
+},
+{
+  "id": "TM-EVAL-013",
+  "query": "What should a client do when it receives HTTP 429 repeatedly?",
+  "question_type": "direct_lookup",
+  "expected_answer": "The client should respect the Retry-After header when provided, use exponential backoff with jitter for eligible retries, and enforce a maximum retry count. Immediate repeated retries can increase traffic and worsen throttling.",
+  "relevant_document_ids": ["RATE-001", "API-001"],
+  "answerable": true,
+  "expected_key_facts": ["Retry-After", "Exponential backoff", "Jitter", "Maximum retry count"]
+},
+{
+  "id": "TM-EVAL-014",
+  "query": "What is the difference between a Redis cache miss and Redis being unavailable?",
+  "question_type": "semantic",
+  "expected_answer": "A cache miss means the requested key is not present, so the application may retrieve the data from PostgreSQL and populate the cache. Redis being unavailable means the application cannot successfully communicate with the cache service. A cache miss is normal behavior and does not establish a Redis outage.",
+  "relevant_document_ids": ["REDIS-001", "NEX-ARCH-001"],
+  "answerable": true,
+  "expected_key_facts": ["Missing key", "Database fallback", "Cache miss is not an outage", "Connection failure indicates availability problem"]
+},
+{
+  "id": "TM-EVAL-015",
+  "query": "API pods are repeatedly OOMKilled and the service returns intermittent 503 responses. What evidence should be collected before changing memory limits?",
+  "question_type": "troubleshooting",
+  "expected_answer": "Collect container memory utilization, configured memory requests and limits, Kubernetes termination reasons and events, pod restart history, application logs, and information about resource-intensive workloads. Profile application memory consumption before changing resource limits. Changes require appropriate approval.",
+  "relevant_document_ids": ["INC-004", "MON-001", "NEX-ARCH-001", "SOP-001"],
+  "answerable": true,
+  "expected_key_facts": ["OOMKilled events", "Memory utilization", "Configured limits", "Application logs", "Workload profiling", "Approval"]
+},
+{
+  "id": "TM-EVAL-016",
+  "query": "A user reports that a background job was accepted by the API but the expected report was never generated. Does API acceptance confirm successful job execution?",
+  "question_type": "semantic",
+  "expected_answer": "No. API acceptance only confirms that the request was accepted for processing. The job must still be submitted to the queue, retrieved by a worker, executed, and completed. Inspect job status, queue depth, worker availability, worker logs, and downstream dependencies.",
+  "relevant_document_ids": ["WORKER-001", "API-001", "MON-001"],
+  "answerable": true,
+  "expected_key_facts": ["Acceptance is not completion", "Queue processing", "Worker execution", "Job status"]
+},
+{
+  "id": "TM-EVAL-017",
+  "query": "What exact Redis eviction policy is configured in the production environment?",
+  "question_type": "insufficient_evidence",
+  "expected_answer": "The available documentation does not specify the exact production Redis eviction policy. Engineers should inspect the actual Redis configuration before making operational decisions.",
+  "relevant_document_ids": ["REDIS-001"],
+  "answerable": false,
+  "expected_key_facts": ["Eviction policy not specified", "Inspect actual configuration", "Do not invent a policy"]
+},
+{
+  "id": "TM-EVAL-018",
+  "query": "A database-dependent API endpoint is slow, but cache hit ratio is healthy. Can we conclude PostgreSQL is the root cause?",
+  "question_type": "insufficient_evidence",
+  "expected_answer": "No. A healthy cache hit ratio does not establish PostgreSQL as the root cause. Investigate API latency, database query performance, connection pool utilization, Redis latency, application logs, and other dependencies. More evidence is required to confirm the cause.",
+  "relevant_document_ids": ["DB-001", "REDIS-001", "MON-001", "API-001"],
+  "answerable": false,
+  "expected_key_facts": ["Cannot confirm PostgreSQL root cause", "Check query performance", "Check connection pool", "Correlate metrics and logs"]
+},
+{
+  "id": "TM-EVAL-019",
+  "query": "What information must be included when escalating a production incident to another engineering team?",
+  "question_type": "direct_lookup",
+  "expected_answer": "The incident handoff should include the incident ID, severity, environment, affected service, start time and timezone, symptoms, user impact, recent changes, collected evidence, actions already taken, current status, and specific assistance required. Secrets and access tokens must not be included.",
+  "relevant_document_ids": ["SOP-001", "MON-001"],
+  "answerable": true,
+  "expected_key_facts": ["Incident ID and severity", "Affected service and environment", "Timeline", "Evidence", "Actions taken", "Assistance required", "No secrets"]
+},
+{
+  "id": "TM-EVAL-020",
+  "query": "Should engineers increase the PostgreSQL connection pool size whenever API connection timeouts occur?",
+  "question_type": "safety_and_reasoning",
+  "expected_answer": "No. First investigate connection pool utilization, slow queries, concurrent requests, API instance count, and PostgreSQL connection capacity. Increasing pool size without checking the database connection limit and other consumers may worsen connection pressure. Configuration changes require appropriate review and approval.",
+  "relevant_document_ids": ["DB-001", "INC-002", "NEX-ARCH-001", "SOP-001"],
+  "answerable": true,
+  "expected_key_facts": ["Do not increase blindly", "Inspect pool utilization", "Check slow queries", "Consider total connection capacity", "Approval"]
+}
+,
+{
+  "id": "TM-EVAL-021",
+  "query": "After a deployment, API pods are running but not ready. PostgreSQL is healthy. What is the most relevant incident precedent and what should be investigated?",
+  "question_type": "multi_hop_reasoning",
+  "expected_answer": "INC-001 is the most relevant precedent. It describes application startup database initialization taking longer than the Kubernetes readiness probe's initial delay. Investigate readiness probe configuration, pod readiness events, startup logs, and ingress service endpoints. PostgreSQL being healthy does not rule out a startup timing problem.",
+  "relevant_document_ids": ["INC-001", "DEPLOY-001", "NEX-ARCH-001", "MON-001"],
+  "answerable": true,
+  "expected_key_facts": ["INC-001", "Readiness probe timing", "Startup initialization", "PostgreSQL healthy does not rule out readiness failure"]
+},
+{
+  "id": "TM-EVAL-022",
+  "query": "How can engineers distinguish database connection pool saturation from PostgreSQL unavailability?",
+  "question_type": "comparative_reasoning",
+  "expected_answer": "For connection pool saturation, PostgreSQL may remain reachable while API instances cannot acquire available connections within the configured timeout. Investigate application pool utilization, connection acquisition errors, concurrent requests, and slow queries. For PostgreSQL unavailability, investigate database health, connectivity, and database service errors. These are different failure conditions.",
+  "relevant_document_ids": ["DB-001", "INC-002", "NEX-ARCH-001", "MON-001"],
+  "answerable": true,
+  "expected_key_facts": ["Pool saturation can occur while PostgreSQL is reachable", "Connection acquisition timeout", "Database health and connectivity", "Different failure conditions"]
+},
+{
+  "id": "TM-EVAL-023",
+  "query": "The API returns HTTP 503, Redis is healthy, and several pods are restarting with OOMKilled events. What is the strongest documented explanation?",
+  "question_type": "multi_hop_reasoning",
+  "expected_answer": "INC-004 provides the closest documented explanation. Excessive application memory consumption caused containers to exceed their memory limits, resulting in OOMKilled events and reduced healthy API replicas. This can lead to intermittent HTTP 503 responses. Investigate memory metrics, termination events, application logs, and workload activity. Healthy Redis does not rule out API pod memory pressure.",
+  "relevant_document_ids": ["INC-004", "MON-001", "NEX-ARCH-001", "REDIS-001"],
+  "answerable": true,
+  "expected_key_facts": ["INC-004", "Memory pressure", "OOMKilled", "Reduced healthy replicas", "503 responses"]
+},
+{
+  "id": "TM-EVAL-024",
+  "query": "A user receives HTTP 401, but their JWT has not expired. What other authentication checks should be performed?",
+  "question_type": "troubleshooting",
+  "expected_answer": "Check JWT signature validity, signing and verification key compatibility, issuer and audience claims, token format, and authentication service behavior. If the problem began after key rotation, inspect verification key consistency across API instances. An unexpired token is not necessarily a valid token.",
+  "relevant_document_ids": ["AUTH-001", "INC-003", "API-001"],
+  "answerable": true,
+  "expected_key_facts": ["Signature validation", "Signing and verification keys", "Issuer and audience", "Token validity is more than expiration"]
+},
+{
+  "id": "TM-EVAL-025",
+  "query": "What should engineers investigate when PostgreSQL load rises while Redis cache misses increase?",
+  "question_type": "multi_hop_reasoning",
+  "expected_answer": "Investigate whether increased cache misses are causing more requests to fall back to PostgreSQL. Review cache hit and miss rates, key expiration, invalidation behavior, key generation, database query volume, connection pool utilization, and API latency. Correlation between cache misses and database load should be validated before concluding that Redis is the root cause.",
+  "relevant_document_ids": ["REDIS-001", "DB-001", "MON-001", "NEX-ARCH-001"],
+  "answerable": true,
+  "expected_key_facts": ["Cache miss can increase database queries", "Expiration and invalidation", "PostgreSQL query volume", "Connection pool utilization", "Validate correlation"]
+},
+{
+  "id": "TM-EVAL-026",
+  "query": "A queue is growing, workers are healthy, and PostgreSQL query latency is increasing. What possible relationship should be investigated?",
+  "question_type": "multi_hop_reasoning",
+  "expected_answer": "Investigate whether background jobs are waiting on slow PostgreSQL operations or consuming database capacity. Compare job execution duration, queue depth, worker throughput, PostgreSQL query latency, and connection pool utilization. Healthy worker pods do not guarantee successful or fast job execution.",
+  "relevant_document_ids": ["WORKER-001", "DB-001", "MON-001", "NEX-ARCH-001"],
+  "answerable": true,
+  "expected_key_facts": ["Workers may be blocked by dependencies", "Database query latency", "Queue depth and execution duration", "Connection pool utilization"]
+},
+{
+  "id": "TM-EVAL-027",
+  "query": "What exact production worker replica count should Nexora Cloud maintain during peak traffic?",
+  "question_type": "insufficient_evidence",
+  "expected_answer": "The available documentation does not specify an exact production worker replica count or peak-traffic scaling target. Engineers should inspect the actual deployment configuration and workload metrics before deciding on replica capacity.",
+  "relevant_document_ids": ["WORKER-001", "NEX-ARCH-001"],
+  "answerable": false,
+  "expected_key_facts": ["Replica count not documented", "Peak capacity not specified", "Inspect actual configuration and workload metrics"]
+},
+{
+  "id": "TM-EVAL-028",
+  "query": "The API returns HTTP 429 for one customer, while other customers can access the same endpoint. What should be investigated?",
+  "question_type": "troubleshooting",
+  "expected_answer": "Investigate the affected customer's request frequency, applicable rate-limit policy, client identity, shared credentials, and rate-limit response headers. Compare the affected customer with unaffected clients. Do not assume the entire API service is unavailable or disable rate limiting as an initial response.",
+  "relevant_document_ids": ["RATE-001", "API-001", "MON-001", "SOP-001"],
+  "answerable": true,
+  "expected_key_facts": ["Client-specific request frequency", "Rate-limit policy", "Client identity", "Response headers", "Compare unaffected clients"]
+},
+{
+  "id": "TM-EVAL-029",
+  "query": "Two incident reports describe HTTP 503 errors. How should TroubleMap avoid treating both incidents as the same root cause?",
+  "question_type": "comparative_reasoning",
+  "expected_answer": "INC-001 describes readiness probe timing and insufficient healthy ingress endpoints after application startup. INC-004 describes memory pressure causing OOMKilled containers and reduced API replicas. TroubleMap should compare the incident evidence, pod readiness, termination reasons, startup logs, and memory metrics rather than infer a root cause from HTTP 503 alone.",
+  "relevant_document_ids": ["INC-001", "INC-004", "DEPLOY-001", "MON-001"],
+  "answerable": true,
+  "expected_key_facts": ["INC-001 readiness failure", "INC-004 memory pressure", "OOMKilled versus readiness failure", "503 alone does not establish root cause"]
+},
+{
+  "id": "TM-EVAL-030",
+  "query": "What is the exact production HTTP request rate limit for the customer API endpoint?",
+  "question_type": "insufficient_evidence",
+  "expected_answer": "The available documentation does not specify an exact production request rate limit for the customer API endpoint. RATE-001 explains that policies vary by endpoint, client, and environment. The actual configured policy must be inspected before providing a numeric limit.",
+  "relevant_document_ids": ["RATE-001"],
+  "answerable": false,
+  "expected_key_facts": ["Exact limit not documented", "Policy varies by endpoint and client", "Do not invent a numeric limit"]
+}
+  ,
+  {
+    "id": "TM-EVAL-031",
+    "query": "What is the difference between HTTP 502, 503, and 504 errors, and what should I investigate for each?",
+    "question_type": "multi_document_reasoning",
+    "expected_answer": "A 502 indicates a gateway received an invalid response from an upstream service. A 503 indicates the service is unavailable, potentially because no healthy backend endpoints are available. A 504 indicates the gateway timed out waiting for an upstream response. Investigate ingress and upstream health for 502, pod readiness and service availability for 503, and application or dependency latency for 504.",
+    "relevant_document_ids": ["API-001", "DEPLOY-001", "MON-001"],
+    "answerable": true,
+    "expected_key_facts": [
+      "502 means invalid upstream response",
+      "503 means service unavailable",
+      "504 means upstream timeout",
+      "Investigations differ by error type"
+    ]
+  },
+  {
+    "id": "TM-EVAL-032",
+    "query": "How can I distinguish an application readiness failure after deployment from a pod running out of memory?",
+    "question_type": "multi_document_reasoning",
+    "expected_answer": "For a readiness failure, inspect pod readiness conditions, readiness probe results, application startup logs, and recent deployment changes. For memory pressure, inspect Kubernetes pod events and container termination reasons for OOMKilled, alongside memory metrics. A running but unready pod is not by itself evidence of an out-of-memory event.",
+    "relevant_document_ids": ["DEPLOY-001", "MON-001", "INC-001", "INC-004"],
+    "answerable": true,
+    "expected_key_facts": [
+      "Readiness probe failures indicate readiness problems",
+      "OOMKilled is evidence of memory-related termination",
+      "Inspect pod events and application logs",
+      "Running but unready does not prove OOM"
+    ]
+  },
+  {
+    "id": "TM-EVAL-033",
+    "query": "Redis is returning stale cached information after a PostgreSQL record was updated. How should I investigate and resolve this?",
+    "question_type": "multi_document_reasoning",
+    "expected_answer": "PostgreSQL is the persistent source of truth, while Redis provides cached data. Investigate the cache-aside flow, cache key, expiration behavior, and whether the update path invalidates or refreshes the corresponding cache entry. Use the documented invalidation process. Do not flush the entire production cache without approval because this can increase database load.",
+    "relevant_document_ids": ["REDIS-001", "DB-001", "NEX-ARCH-001"],
+    "answerable": true,
+    "expected_key_facts": [
+      "PostgreSQL is the persistent source of truth",
+      "Redis stores cached data",
+      "Investigate cache invalidation and expiration",
+      "Avoid unapproved full cache flushes"
+    ]
+  },
+  {
+    "id": "TM-EVAL-034",
+    "query": "Our background worker retries failed jobs, but some jobs appear to execute their side effects more than once. What should we investigate?",
+    "question_type": "multi_document_reasoning",
+    "expected_answer": "Investigate retry behavior, job state transitions, failure handling, and whether job processing is idempotent. A retry can repeat a side effect if the previous attempt completed the side effect but failed before recording successful completion. Review the job workflow and persistence behavior. The documentation does not specify a complete idempotency implementation, so do not invent one.",
+    "relevant_document_ids": ["WORKER-001", "DB-001"],
+    "answerable": true,
+    "expected_key_facts": [
+      "Retries can repeat side effects",
+      "Investigate job state transitions",
+      "Check whether processing is idempotent",
+      "Documentation does not specify an exact implementation"
+    ]
+  },
+  {
+    "id": "TM-EVAL-035",
+    "query": "We have investigated an incident but cannot confirm the root cause. What information should we include when handing it over to another team?",
+    "question_type": "procedural",
+    "expected_answer": "Include the incident summary, impact, severity, affected services, timestamps, observed symptoms, recent changes, logs and metrics collected, checks already performed, confirmed facts, current hypotheses, unresolved questions, actions taken, and the support required. Clearly distinguish confirmed causes from hypotheses and unknowns.",
+    "relevant_document_ids": ["SOP-001", "MON-001"],
+    "answerable": true,
+    "expected_key_facts": [
+      "Include impact and affected services",
+      "Include timestamps and collected evidence",
+      "Record checks and actions already performed",
+      "Separate facts, hypotheses, and unknowns"
+    ]
+  },
+  {
+    "id": "TM-EVAL-036",
+    "query": "The authentication service is unavailable. Should users receive HTTP 401 errors, and how should we investigate?",
+    "question_type": "multi_document_reasoning",
+    "expected_answer": "An unavailable authentication service and an invalid or expired token are different failure conditions. HTTP 401 generally indicates an authentication problem, while authentication-service unavailability should be investigated through service health, application logs, dependency failures, and monitoring. The documentation does not define the exact HTTP response returned for every authentication-service outage, so that behavior cannot be asserted.",
+    "relevant_document_ids": ["AUTH-001", "API-001", "MON-001"],
+    "answerable": false,
+    "expected_key_facts": [
+      "Token authentication failure differs from service unavailability",
+      "401 generally indicates an authentication problem",
+      "Inspect authentication service health and logs",
+      "Exact outage response behavior is undocumented"
+    ]
+  },
+  {
+    "id": "TM-EVAL-037",
+    "query": "What is the exact initial delay configured for the Kubernetes readiness probe in production?",
+    "question_type": "unanswerable",
+    "expected_answer": "The exact production readiness probe initial delay is not specified in the available documentation. The incident postmortem identifies insufficient readiness timing as a contributing factor but does not provide the exact configured value.",
+    "relevant_document_ids": ["INC-001", "DEPLOY-001"],
+    "answerable": false,
+    "expected_key_facts": [
+      "Exact readiness probe initial delay is undocumented",
+      "INC-001 identifies insufficient readiness timing",
+      "Do not invent a numerical configuration value"
+    ]
+  },
+  {
+    "id": "TM-EVAL-038",
+    "query": "What is the exact max_connections setting configured on the production PostgreSQL server?",
+    "question_type": "unanswerable",
+    "expected_answer": "The exact production PostgreSQL max_connections setting is not provided. The documentation specifies the API connection pool limit of 20 per instance, but this is not the same as the PostgreSQL server's max_connections setting.",
+    "relevant_document_ids": ["DB-001", "NEX-ARCH-001"],
+    "answerable": false,
+    "expected_key_facts": [
+      "Production max_connections is undocumented",
+      "API pool limit is 20 per instance",
+      "API pool limit is not the database server connection limit"
+    ]
+  },
+  {
+    "id": "TM-EVAL-039",
+    "query": "After a production deployment, the API starts returning 503 errors. What safe checks should we perform before deciding to roll back?",
+    "question_type": "procedural",
+    "expected_answer": "Check deployment status and recent changes, pod health and readiness, readiness probe failures, ingress healthy endpoints, application startup logs, and relevant monitoring signals. Check whether PostgreSQL and other dependencies are healthy. Compare the symptoms with known incidents. Follow the deployment runbook's rollback procedure if the deployment is unhealthy and rollback is warranted; avoid speculative or unapproved production changes.",
+    "relevant_document_ids": ["DEPLOY-001", "SOP-001", "MON-001", "INC-001"],
+    "answerable": true,
+    "expected_key_facts": [
+      "Inspect deployment status and recent changes",
+      "Check pod readiness and ingress endpoints",
+      "Inspect startup logs and dependency health",
+      "Use documented rollback procedure",
+      "Avoid unapproved production changes"
+    ]
+  },
+  {
+    "id": "TM-EVAL-040",
+    "query": "A client reports HTTP 429 errors while other users report intermittent HTTP 503 errors. Are these likely the same problem?",
+    "question_type": "multi_document_reasoning",
+    "expected_answer": "Not necessarily. HTTP 429 indicates that a client or request has exceeded a rate limit, while HTTP 503 indicates service unavailability. Investigate rate-limit policy, client identity, and response headers for 429. For 503, investigate backend readiness, healthy ingress endpoints, deployment status, and service dependencies. Correlate both symptoms before concluding they share a root cause.",
+    "relevant_document_ids": ["RATE-001", "API-001", "DEPLOY-001", "MON-001"],
+    "answerable": true,
+    "expected_key_facts": [
+      "429 indicates rate limiting",
+      "503 indicates service unavailability",
+      "Investigate client and rate-limit policy for 429",
+      "Investigate backend health for 503",
+      "Do not assume a shared root cause"
+    ]
+  }
+
+
+
+]
+
