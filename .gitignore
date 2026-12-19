@@ -5,8 +5,13 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 
+# User-uploaded documents and generated processing data
 data/documents/*
 data/processed/*
+
+# Keep sample knowledge base and evaluation datasets tracked
+!data/sample_documents/
+!data/evaluation/
 
 .pytest_cache/
 .coverage

@@ -6,3 +6,24 @@ python-dotenv
 pydantic-settings
 pytest
 httpx
+
+# LangChain
+langchain
+langchain-community
+langchain-google-genai
+langchain-qdrant
+langchain-text-splitters
+
+# Vector database
+qdrant-client
+
+# Embeddings and reranking
+sentence-transformers
+
+# Document processing
+pymupdf
+python-docx
+python-multipart
+
+# Keyword retrieval
+rank-bm25

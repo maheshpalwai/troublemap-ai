@@ -1,0 +1,2782 @@
+{
+  "total_questions": 40,
+  "answerable_questions": 31,
+  "unanswerable_questions": 9,
+  "evaluation_k": 5,
+  "evaluated_questions": 31,
+  "average_metrics": {
+    "dense": {
+      "hit_rate@5": 1.0,
+      "precision@5": 0.4581,
+      "recall@5": 0.7043,
+      "mrr": 0.9247,
+      "ndcg@5": 0.723
+    },
+    "bm25": {
+      "hit_rate@5": 1.0,
+      "precision@5": 0.4,
+      "recall@5": 0.6237,
+      "mrr": 0.8925,
+      "ndcg@5": 0.6429
+    },
+    "hybrid": {
+      "hit_rate@5": 1.0,
+      "precision@5": 0.4452,
+      "recall@5": 0.6828,
+      "mrr": 0.9677,
+      "ndcg@5": 0.7189
+    },
+    "reranked": {
+      "hit_rate@5": 1.0,
+      "precision@5": 0.4452,
+      "recall@5": 0.6801,
+      "mrr": 0.914,
+      "ndcg@5": 0.705
+    }
+  },
+  "stage_results": {
+    "dense": [
+      {
+        "question_id": "TM-EVAL-001",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "API-001",
+          "RATE-001",
+          "WORKER-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "question_id": "TM-EVAL-002",
+        "retrieved_documents": [
+          "API-001",
+          "RATE-001",
+          "AUTH-001",
+          "NEX-ARCH-001",
+          "INC-001",
+          "SOP-001",
+          "WORKER-001",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        }
+      },
+      {
+        "question_id": "TM-EVAL-003",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "SOP-001",
+          "API-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.75369761125927
+        }
+      },
+      {
+        "question_id": "TM-EVAL-004",
+        "retrieved_documents": [
+          "INC-002",
+          "MON-001",
+          "DB-001",
+          "API-001",
+          "INC-001",
+          "INC-004"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DB-001",
+          "INC-002",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-005",
+        "retrieved_documents": [
+          "INC-001",
+          "SOP-001",
+          "DEPLOY-001",
+          "API-001",
+          "INC-004",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7039180890341347
+        }
+      },
+      {
+        "question_id": "TM-EVAL-006",
+        "retrieved_documents": [
+          "INC-003",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "AUTH-001",
+          "DEPLOY-001",
+          "INC-003",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-007",
+        "retrieved_documents": [
+          "WORKER-001",
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-008",
+        "retrieved_documents": [
+          "REDIS-001",
+          "API-001",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "REDIS-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-011",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-012",
+        "retrieved_documents": [
+          "INC-001",
+          "DEPLOY-001",
+          "SOP-001",
+          "API-001",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8318724637288826
+        }
+      },
+      {
+        "question_id": "TM-EVAL-013",
+        "retrieved_documents": [
+          "API-001",
+          "RATE-001",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-014",
+        "retrieved_documents": [
+          "REDIS-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-015",
+        "retrieved_documents": [
+          "INC-004",
+          "SOP-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-016",
+        "retrieved_documents": [
+          "WORKER-001",
+          "SOP-001",
+          "API-001",
+          "INC-003",
+          "AUTH-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7039180890341347
+        }
+      },
+      {
+        "question_id": "TM-EVAL-019",
+        "retrieved_documents": [
+          "SOP-001",
+          "API-001",
+          "DB-001",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        }
+      },
+      {
+        "question_id": "TM-EVAL-020",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-021",
+        "retrieved_documents": [
+          "INC-001",
+          "API-001",
+          "SOP-001",
+          "NEX-ARCH-001",
+          "DEPLOY-001",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.7095272044910244
+        }
+      },
+      {
+        "question_id": "TM-EVAL-022",
+        "retrieved_documents": [
+          "DB-001",
+          "INC-002",
+          "INC-004"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-023",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "INC-004",
+          "INC-001",
+          "API-001",
+          "NEX-ARCH-001",
+          "SOP-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.3973220069685352
+        }
+      },
+      {
+        "question_id": "TM-EVAL-024",
+        "retrieved_documents": [
+          "AUTH-001",
+          "INC-003",
+          "API-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001",
+          "INC-003"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-025",
+        "retrieved_documents": [
+          "REDIS-001",
+          "WORKER-001",
+          "MON-001",
+          "API-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5855700749881525
+        }
+      },
+      {
+        "question_id": "TM-EVAL-026",
+        "retrieved_documents": [
+          "INC-002",
+          "INC-004",
+          "MON-001",
+          "REDIS-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.34620964322385606
+        }
+      },
+      {
+        "question_id": "TM-EVAL-028",
+        "retrieved_documents": [
+          "RATE-001",
+          "API-001",
+          "INC-003",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "RATE-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-029",
+        "retrieved_documents": [
+          "RATE-001",
+          "API-001",
+          "MON-001",
+          "DEPLOY-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5143371794949736
+        }
+      },
+      {
+        "question_id": "TM-EVAL-031",
+        "retrieved_documents": [
+          "API-001",
+          "RATE-001",
+          "MON-001",
+          "DEPLOY-001",
+          "INC-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9060254355346823
+        }
+      },
+      {
+        "question_id": "TM-EVAL-032",
+        "retrieved_documents": [
+          "INC-001",
+          "SOP-001",
+          "DEPLOY-001",
+          "MON-001",
+          "WORKER-001",
+          "INC-004"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.75369761125927
+        }
+      },
+      {
+        "question_id": "TM-EVAL-033",
+        "retrieved_documents": [
+          "REDIS-001",
+          "WORKER-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7039180890341347
+        }
+      },
+      {
+        "question_id": "TM-EVAL-034",
+        "retrieved_documents": [
+          "WORKER-001",
+          "NEX-ARCH-001",
+          "RATE-001",
+          "INC-004"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-035",
+        "retrieved_documents": [
+          "SOP-001",
+          "MON-001",
+          "WORKER-001",
+          "INC-003",
+          "API-001",
+          "INC-001",
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-039",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "SOP-001",
+          "API-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-040",
+        "retrieved_documents": [
+          "RATE-001",
+          "API-001",
+          "MON-001",
+          "INC-001",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8318724637288826
+        }
+      }
+    ],
+    "bm25": [
+      {
+        "question_id": "TM-EVAL-001",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "SOP-001",
+          "NEX-ARCH-001",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6509209298071326
+        }
+      },
+      {
+        "question_id": "TM-EVAL-002",
+        "retrieved_documents": [
+          "AUTH-001",
+          "INC-003",
+          "API-001",
+          "DEPLOY-001",
+          "NEX-ARCH-001",
+          "SOP-001",
+          "DB-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        }
+      },
+      {
+        "question_id": "TM-EVAL-003",
+        "retrieved_documents": [
+          "INC-001",
+          "INC-004",
+          "API-001",
+          "DB-001",
+          "WORKER-001",
+          "DEPLOY-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5855700749881525
+        }
+      },
+      {
+        "question_id": "TM-EVAL-004",
+        "retrieved_documents": [
+          "INC-002",
+          "DEPLOY-001",
+          "SOP-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DB-001",
+          "INC-002",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.25,
+          "mrr": 1.0,
+          "ndcg@5": 0.3903800499921017
+        }
+      },
+      {
+        "question_id": "TM-EVAL-005",
+        "retrieved_documents": [
+          "INC-004",
+          "INC-001",
+          "SOP-001",
+          "INC-002",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 0.5,
+          "ndcg@5": 0.4776237035032179
+        }
+      },
+      {
+        "question_id": "TM-EVAL-006",
+        "retrieved_documents": [
+          "INC-003",
+          "AUTH-001",
+          "RATE-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "AUTH-001",
+          "DEPLOY-001",
+          "INC-003",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-007",
+        "retrieved_documents": [
+          "WORKER-001",
+          "DEPLOY-001",
+          "REDIS-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5855700749881525
+        }
+      },
+      {
+        "question_id": "TM-EVAL-008",
+        "retrieved_documents": [
+          "REDIS-001",
+          "NEX-ARCH-001",
+          "MON-001",
+          "INC-001",
+          "INC-002",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "REDIS-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-011",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "INC-003",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7653606369886217
+        }
+      },
+      {
+        "question_id": "TM-EVAL-012",
+        "retrieved_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "INC-001",
+          "SOP-001",
+          "DB-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 0.5,
+          "ndcg@5": 0.6096199500078984
+        }
+      },
+      {
+        "question_id": "TM-EVAL-013",
+        "retrieved_documents": [
+          "RATE-001",
+          "API-001",
+          "SOP-001",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-014",
+        "retrieved_documents": [
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-015",
+        "retrieved_documents": [
+          "INC-004",
+          "SOP-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-016",
+        "retrieved_documents": [
+          "WORKER-001",
+          "DB-001",
+          "INC-001",
+          "INC-002",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-019",
+        "retrieved_documents": [
+          "SOP-001",
+          "NEX-ARCH-001",
+          "INC-003",
+          "RATE-001",
+          "DB-001",
+          "MON-001",
+          "API-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-020",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "INC-004",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-021",
+        "retrieved_documents": [
+          "INC-003",
+          "SOP-001",
+          "DEPLOY-001",
+          "INC-001",
+          "INC-002",
+          "API-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.36331756126716835
+        }
+      },
+      {
+        "question_id": "TM-EVAL-022",
+        "retrieved_documents": [
+          "INC-002",
+          "NEX-ARCH-001",
+          "INC-004",
+          "RATE-001",
+          "DB-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.787702056960637
+        }
+      },
+      {
+        "question_id": "TM-EVAL-023",
+        "retrieved_documents": [
+          "INC-004",
+          "DEPLOY-001",
+          "INC-001",
+          "API-001",
+          "SOP-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.25,
+          "mrr": 1.0,
+          "ndcg@5": 0.3903800499921017
+        }
+      },
+      {
+        "question_id": "TM-EVAL-024",
+        "retrieved_documents": [
+          "INC-003",
+          "API-001",
+          "AUTH-001",
+          "NEX-ARCH-001",
+          "INC-002"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001",
+          "INC-003"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-025",
+        "retrieved_documents": [
+          "REDIS-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-026",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "INC-002",
+          "WORKER-001",
+          "INC-003",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.25,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.19519002499605084
+        }
+      },
+      {
+        "question_id": "TM-EVAL-028",
+        "retrieved_documents": [
+          "INC-002",
+          "RATE-001",
+          "SOP-001",
+          "MON-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "RATE-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 0.5,
+          "ndcg@5": 0.6096199500078984
+        }
+      },
+      {
+        "question_id": "TM-EVAL-029",
+        "retrieved_documents": [
+          "INC-001",
+          "INC-003",
+          "SOP-001",
+          "INC-002",
+          "MON-001",
+          "INC-004"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5413996682199069
+        }
+      },
+      {
+        "question_id": "TM-EVAL-031",
+        "retrieved_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "SOP-001",
+          "WORKER-001",
+          "AUTH-001",
+          "RATE-001",
+          "REDIS-001",
+          "NEX-ARCH-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7653606369886217
+        }
+      },
+      {
+        "question_id": "TM-EVAL-032",
+        "retrieved_documents": [
+          "INC-001",
+          "INC-004",
+          "NEX-ARCH-001",
+          "DEPLOY-001",
+          "WORKER-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-033",
+        "retrieved_documents": [
+          "REDIS-001",
+          "RATE-001",
+          "WORKER-001",
+          "NEX-ARCH-001",
+          "INC-002"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.6713860725233041
+        }
+      },
+      {
+        "question_id": "TM-EVAL-034",
+        "retrieved_documents": [
+          "WORKER-001",
+          "INC-002"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-035",
+        "retrieved_documents": [
+          "SOP-001",
+          "INC-003",
+          "DEPLOY-001",
+          "MON-001",
+          "REDIS-001",
+          "AUTH-001",
+          "INC-004",
+          "DB-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.8772153153380493
+        }
+      },
+      {
+        "question_id": "TM-EVAL-039",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "API-001",
+          "SOP-001",
+          "NEX-ARCH-001",
+          "INC-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.7365896932159578
+        }
+      },
+      {
+        "question_id": "TM-EVAL-040",
+        "retrieved_documents": [
+          "RATE-001",
+          "SOP-001",
+          "AUTH-001",
+          "INC-001",
+          "API-001",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5413996682199069
+        }
+      }
+    ],
+    "hybrid": [
+      {
+        "question_id": "TM-EVAL-001",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "API-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "question_id": "TM-EVAL-002",
+        "retrieved_documents": [
+          "API-001",
+          "NEX-ARCH-001",
+          "AUTH-001",
+          "RATE-001",
+          "INC-003",
+          "DEPLOY-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        }
+      },
+      {
+        "question_id": "TM-EVAL-003",
+        "retrieved_documents": [
+          "INC-001",
+          "INC-004",
+          "DEPLOY-001",
+          "API-001",
+          "SOP-001",
+          "DB-001",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.75369761125927
+        }
+      },
+      {
+        "question_id": "TM-EVAL-004",
+        "retrieved_documents": [
+          "INC-002",
+          "MON-001",
+          "DEPLOY-001",
+          "DB-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DB-001",
+          "INC-002",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-005",
+        "retrieved_documents": [
+          "INC-001",
+          "INC-004",
+          "DEPLOY-001",
+          "SOP-001",
+          "INC-002",
+          "API-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7039180890341347
+        }
+      },
+      {
+        "question_id": "TM-EVAL-006",
+        "retrieved_documents": [
+          "INC-003",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "AUTH-001",
+          "DEPLOY-001",
+          "INC-003",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-007",
+        "retrieved_documents": [
+          "WORKER-001",
+          "REDIS-001",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-008",
+        "retrieved_documents": [
+          "REDIS-001",
+          "MON-001",
+          "API-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "REDIS-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-011",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7653606369886217
+        }
+      },
+      {
+        "question_id": "TM-EVAL-012",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "API-001",
+          "SOP-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.75369761125927
+        }
+      },
+      {
+        "question_id": "TM-EVAL-013",
+        "retrieved_documents": [
+          "RATE-001",
+          "API-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-014",
+        "retrieved_documents": [
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-015",
+        "retrieved_documents": [
+          "INC-004",
+          "SOP-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8318724637288826
+        }
+      },
+      {
+        "question_id": "TM-EVAL-016",
+        "retrieved_documents": [
+          "WORKER-001",
+          "SOP-001",
+          "DB-001",
+          "API-001",
+          "INC-003",
+          "AUTH-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.6713860725233041
+        }
+      },
+      {
+        "question_id": "TM-EVAL-019",
+        "retrieved_documents": [
+          "SOP-001",
+          "API-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "INC-003",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9197207891481876
+        }
+      },
+      {
+        "question_id": "TM-EVAL-020",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "INC-004"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-021",
+        "retrieved_documents": [
+          "INC-001",
+          "DEPLOY-001",
+          "API-001",
+          "INC-003",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-022",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "NEX-ARCH-001",
+          "INC-004",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8318724637288826
+        }
+      },
+      {
+        "question_id": "TM-EVAL-023",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "INC-004",
+          "API-001",
+          "NEX-ARCH-001",
+          "SOP-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.4144299250118475
+        }
+      },
+      {
+        "question_id": "TM-EVAL-024",
+        "retrieved_documents": [
+          "INC-003",
+          "API-001",
+          "AUTH-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001",
+          "INC-003"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-025",
+        "retrieved_documents": [
+          "REDIS-001",
+          "WORKER-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5855700749881525
+        }
+      },
+      {
+        "question_id": "TM-EVAL-026",
+        "retrieved_documents": [
+          "WORKER-001",
+          "INC-002",
+          "DEPLOY-001",
+          "INC-004",
+          "MON-001",
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5413996682199069
+        }
+      },
+      {
+        "question_id": "TM-EVAL-028",
+        "retrieved_documents": [
+          "RATE-001",
+          "INC-002",
+          "API-001",
+          "SOP-001",
+          "MON-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "RATE-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9047172294870751
+        }
+      },
+      {
+        "question_id": "TM-EVAL-029",
+        "retrieved_documents": [
+          "MON-001",
+          "RATE-001",
+          "INC-001",
+          "API-001",
+          "INC-003",
+          "SOP-001",
+          "INC-002"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5855700749881525
+        }
+      },
+      {
+        "question_id": "TM-EVAL-031",
+        "retrieved_documents": [
+          "API-001",
+          "RATE-001",
+          "DEPLOY-001",
+          "MON-001",
+          "SOP-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9060254355346823
+        }
+      },
+      {
+        "question_id": "TM-EVAL-032",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "SOP-001",
+          "INC-004",
+          "NEX-ARCH-001",
+          "MON-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-033",
+        "retrieved_documents": [
+          "REDIS-001",
+          "RATE-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-034",
+        "retrieved_documents": [
+          "WORKER-001",
+          "NEX-ARCH-001",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-035",
+        "retrieved_documents": [
+          "SOP-001",
+          "MON-001",
+          "INC-003",
+          "DEPLOY-001",
+          "WORKER-001",
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-039",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "API-001",
+          "INC-001",
+          "SOP-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.75369761125927
+        }
+      },
+      {
+        "question_id": "TM-EVAL-040",
+        "retrieved_documents": [
+          "RATE-001",
+          "INC-001",
+          "API-001",
+          "SOP-001",
+          "MON-001",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.7365896932159578
+        }
+      }
+    ],
+    "reranked": [
+      {
+        "question_id": "TM-EVAL-001",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "API-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 0.5,
+          "ndcg@5": 0.38685280723454163
+        }
+      },
+      {
+        "question_id": "TM-EVAL-002",
+        "retrieved_documents": [
+          "INC-003",
+          "AUTH-001",
+          "INC-001",
+          "RATE-001",
+          "API-001",
+          "NEX-ARCH-001",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6240505200038379
+        }
+      },
+      {
+        "question_id": "TM-EVAL-003",
+        "retrieved_documents": [
+          "INC-004",
+          "DEPLOY-001",
+          "INC-001",
+          "SOP-001",
+          "API-001",
+          "MON-001",
+          "DB-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 0.5,
+          "ndcg@5": 0.592512031964586
+        }
+      },
+      {
+        "question_id": "TM-EVAL-004",
+        "retrieved_documents": [
+          "INC-002",
+          "MON-001",
+          "DB-001",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DB-001",
+          "INC-002",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8318724637288826
+        }
+      },
+      {
+        "question_id": "TM-EVAL-005",
+        "retrieved_documents": [
+          "INC-001",
+          "INC-004",
+          "DEPLOY-001",
+          "INC-002",
+          "API-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7039180890341347
+        }
+      },
+      {
+        "question_id": "TM-EVAL-006",
+        "retrieved_documents": [
+          "AUTH-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "AUTH-001",
+          "DEPLOY-001",
+          "INC-003",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-007",
+        "retrieved_documents": [
+          "WORKER-001",
+          "REDIS-001",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-008",
+        "retrieved_documents": [
+          "REDIS-001",
+          "NEX-ARCH-001",
+          "MON-001",
+          "API-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "REDIS-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-011",
+        "retrieved_documents": [
+          "INC-002",
+          "DB-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.6666666666666666,
+          "mrr": 1.0,
+          "ndcg@5": 0.7653606369886217
+        }
+      },
+      {
+        "question_id": "TM-EVAL-012",
+        "retrieved_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "INC-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 0.5,
+          "ndcg@5": 0.6096199500078984
+        }
+      },
+      {
+        "question_id": "TM-EVAL-013",
+        "retrieved_documents": [
+          "RATE-001",
+          "API-001",
+          "SOP-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-014",
+        "retrieved_documents": [
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-015",
+        "retrieved_documents": [
+          "INC-004",
+          "SOP-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8318724637288826
+        }
+      },
+      {
+        "question_id": "TM-EVAL-016",
+        "retrieved_documents": [
+          "WORKER-001",
+          "DB-001",
+          "SOP-001",
+          "AUTH-001",
+          "INC-001",
+          "API-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-019",
+        "retrieved_documents": [
+          "SOP-001",
+          "MON-001",
+          "API-001",
+          "NEX-ARCH-001",
+          "INC-003",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-020",
+        "retrieved_documents": [
+          "DB-001",
+          "INC-002",
+          "INC-004"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "NEX-ARCH-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-021",
+        "retrieved_documents": [
+          "INC-001",
+          "DEPLOY-001",
+          "API-001",
+          "SOP-001",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-022",
+        "retrieved_documents": [
+          "DB-001",
+          "INC-002",
+          "INC-004",
+          "NEX-ARCH-001",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "INC-002",
+          "MON-001",
+          "NEX-ARCH-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.8048099750039491
+        }
+      },
+      {
+        "question_id": "TM-EVAL-023",
+        "retrieved_documents": [
+          "INC-004",
+          "DEPLOY-001",
+          "NEX-ARCH-001",
+          "SOP-001",
+          "API-001",
+          "INC-001"
+        ],
+        "relevant_documents": [
+          "INC-004",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.5855700749881525
+        }
+      },
+      {
+        "question_id": "TM-EVAL-024",
+        "retrieved_documents": [
+          "AUTH-001",
+          "INC-003",
+          "API-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "AUTH-001",
+          "INC-003"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-025",
+        "retrieved_documents": [
+          "REDIS-001",
+          "NEX-ARCH-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-026",
+        "retrieved_documents": [
+          "INC-002",
+          "REDIS-001",
+          "MON-001",
+          "WORKER-001",
+          "INC-004",
+          "DEPLOY-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "MON-001",
+          "NEX-ARCH-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.36331756126716835
+        }
+      },
+      {
+        "question_id": "TM-EVAL-028",
+        "retrieved_documents": [
+          "RATE-001",
+          "API-001",
+          "SOP-001",
+          "MON-001",
+          "INC-002",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "MON-001",
+          "RATE-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-029",
+        "retrieved_documents": [
+          "INC-001",
+          "MON-001",
+          "RATE-001",
+          "API-001",
+          "SOP-001",
+          "INC-002",
+          "INC-003"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6366824387328317
+        }
+      },
+      {
+        "question_id": "TM-EVAL-031",
+        "retrieved_documents": [
+          "API-001",
+          "RATE-001",
+          "DEPLOY-001",
+          "MON-001",
+          "SOP-001",
+          "WORKER-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9060254355346823
+        }
+      },
+      {
+        "question_id": "TM-EVAL-032",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "SOP-001",
+          "MON-001",
+          "INC-004",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "INC-004",
+          "MON-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.8,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 0.9047172294870751
+        }
+      },
+      {
+        "question_id": "TM-EVAL-033",
+        "retrieved_documents": [
+          "REDIS-001",
+          "WORKER-001",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "NEX-ARCH-001",
+          "REDIS-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.3333333333333333,
+          "mrr": 1.0,
+          "ndcg@5": 0.46927872602275644
+        }
+      },
+      {
+        "question_id": "TM-EVAL-034",
+        "retrieved_documents": [
+          "WORKER-001",
+          "NEX-ARCH-001",
+          "RATE-001"
+        ],
+        "relevant_documents": [
+          "DB-001",
+          "WORKER-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.2,
+          "recall@5": 0.5,
+          "mrr": 1.0,
+          "ndcg@5": 0.6131471927654584
+        }
+      },
+      {
+        "question_id": "TM-EVAL-035",
+        "retrieved_documents": [
+          "SOP-001",
+          "MON-001",
+          "WORKER-001",
+          "DEPLOY-001",
+          "INC-003",
+          "REDIS-001"
+        ],
+        "relevant_documents": [
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.4,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        }
+      },
+      {
+        "question_id": "TM-EVAL-039",
+        "retrieved_documents": [
+          "DEPLOY-001",
+          "API-001",
+          "SOP-001",
+          "INC-001",
+          "NEX-ARCH-001"
+        ],
+        "relevant_documents": [
+          "DEPLOY-001",
+          "INC-001",
+          "MON-001",
+          "SOP-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.75369761125927
+        }
+      },
+      {
+        "question_id": "TM-EVAL-040",
+        "retrieved_documents": [
+          "RATE-001",
+          "INC-001",
+          "API-001",
+          "SOP-001",
+          "MON-001",
+          "AUTH-001"
+        ],
+        "relevant_documents": [
+          "API-001",
+          "DEPLOY-001",
+          "MON-001",
+          "RATE-001"
+        ],
+        "metrics": {
+          "hit_rate@5": 1.0,
+          "precision@5": 0.6,
+          "recall@5": 0.75,
+          "mrr": 1.0,
+          "ndcg@5": 0.7365896932159578
+        }
+      }
+    ]
+  }
+}

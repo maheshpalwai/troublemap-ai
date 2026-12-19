@@ -1,23 +1,28 @@
-
 from fastapi import FastAPI
 
+from backend.core.config import get_settings
+from backend.api.routes import router
+
+settings = get_settings()
+
 app = FastAPI(
-    title="TroubleMap API",
-    description="Enterprise Knowledge and Troubleshooting Intelligence",
-    version="1.0.0"
+    title=settings.app_name,
+    version=settings.app_version,
+    description="Enterprise knowledge and troubleshooting intelligence API.",
 )
+
+app.include_router(router)
 
 
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to TroubleMap API",
-        "status": "running"
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "status": "running",
     }
 
 
 @app.get("/health")
-def health_check():
-    return {
-        "status": "healthy"
-    }
+def health():
+    return {"status": "healthy"}

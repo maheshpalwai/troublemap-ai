@@ -1,0 +1,657 @@
+{
+  "summary": {
+    "total_questions": 31,
+    "average_fact_coverage": 0.4515,
+    "citation_rate": 1.0,
+    "citation_checked_answers": 31,
+    "citation_validity_rate": 1.0,
+    "invalid_citation_answers": 0,
+    "semantic_evaluated_answers": 31,
+    "average_semantic_fact_coverage": 0.8855,
+    "semantic_evaluation_failures": 0
+  },
+  "results": [
+    {
+      "question_id": "TM-EVAL-001",
+      "question": "Which database does Nexora Cloud use, and what is the configured maximum API connection pool size per instance?",
+      "answer": "## Problem Understanding\nYou are inquiring about the database technology used by Nexora Cloud and the specific configuration for the maximum API connection pool size per instance.\n\n## Possible Causes\nN/A (This is an informational request, not a troubleshooting incident).\n\n## Troubleshooting Steps\nN/A (This is an informational request, not a troubleshooting incident).\n\n## Recommended Resolution\n*   **Database Used:** Nexora Cloud uses PostgreSQL 16 as its primary relational database [Source 3], [Source 4].\n*   **Maximum API Connection Pool Size:** Each API instance is configured with a maximum connection pool size of 20 connections [Source 1], [Source 5].\n\n## Evidence\n*   [Source 1]\n*   [Source 3]\n*   [Source 4]\n*   [Source 5]\n\n## Limitations\nThe provided information confirms the database version and the per-instance connection pool limit. While the documentation notes that the total potential number of connections depends on the number of running instances [Source 5], the exact number of currently running API instances is not provided in the context. Additionally, while the documentation warns that increasing the pool size requires checking PostgreSQL's total connection limits [Source 2], the specific maximum connection limit of the PostgreSQL database itself is not stated.",
+      "fact_coverage": 1.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "PostgreSQL 16",
+        "20 connections per API instance"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-002",
+      "question": "What is the difference between HTTP 401 and HTTP 403 in Nexora Cloud?",
+      "answer": "## Problem Understanding\nYou are requesting the distinction between HTTP 401 and HTTP 403 error codes within the Nexora Cloud environment.\n\n## Possible Causes\nBased on the provided documentation, the differences are as follows:\n\n*   **HTTP 403 (Forbidden):** This occurs when user authentication has succeeded, but the user does not have the necessary authorization to perform a specific operation [Source 4]. Possible causes include:\n    *   The user lacks the required role or permission [Source 4].\n    *   Resource-level authorization denies access [Source 4].\n    *   Role, permission, or access policy configurations are incorrect or have changed [Source 4].\n*   **HTTP 401:** The provided documentation does not define the specific criteria for an HTTP 401 error in Nexora Cloud, other than noting that it should not be assumed that every 401 response is caused by an expired token [Source 4].\n\n## Troubleshooting Steps\n*   **For HTTP 403:**\n    1.  Verify the user's assigned role and permissions [Source 4].\n    2.  Check if the specific resource being accessed has restrictive authorization policies [Source 4].\n    3.  Review recent changes to role or permission configurations [Source 4].\n*   **For HTTP 401:**\n    *   The provided documentation does not contain a specific troubleshooting procedure for HTTP 401.\n\n## Recommended Resolution\nResolution steps are not provided in the documentation for these specific error codes. Please consult internal access management logs or the Authentication Service documentation (if available) to determine why a request is being rejected.\n\n## Evidence\n*   [Source 4] (Defines HTTP 403 symptoms and causes; notes 401 is not always an expired token).\n\n## Limitations\nThe provided documentation does not contain a definition or specific troubleshooting steps for HTTP 401. Additionally, while the architecture involves an Authentication Service [Source 3], the specific logic for triggering a 401 response is not documented in the provided materials.",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.5,
+      "semantic_matched_facts": [
+        "403 means authorization failure"
+      ],
+      "semantic_missing_facts": [
+        "401 means authentication failure"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-003",
+      "question": "Why might an API return 503 even when the application containers are running?",
+      "answer": "## Problem Understanding\nYou are experiencing HTTP 503 (Service Unavailable) errors despite the application containers being in a \"running\" state.\n\n## Possible Causes\nBased on the provided documentation, the following are evidence-supported causes for this behavior:\n\n*   **Readiness Probe Failures:** Even if a container is running, it may not be ready to serve traffic if its readiness probes are failing [Source 1, Source 5].\n*   **Resource Exhaustion (Memory Pressure):** If containers exceed configured memory limits, Kubernetes may terminate them, causing restarts. Reduced replica availability forces remaining healthy instances to handle increased load, leading to intermittent 503 responses [Source 2].\n*   **Deployment-Related Issues:**\n    *   New API pods are not yet ready [Source 3].\n    *   Application startup failed [Source 3].\n*   **Infrastructure/Dependency Issues:**\n    *   The Ingress controller cannot reach healthy backend endpoints [Source 3].\n    *   Upstream dependencies (such as PostgreSQL or Redis) are unavailable [Source 3].\n    *   Database initialization delays [Source 1].\n\n## Troubleshooting Steps\nFollow these steps to diagnose the issue:\n\n1.  **Check Kubernetes Pod Status:** Verify the status of the pods [Source 3].\n2.  **Inspect Readiness and Restarts:** Check pod readiness probe status and review restart counts to identify if pods are crashing or failing to signal readiness [Source 3].\n3.  **Review Logs:** Inspect API container logs and NGINX Ingress controller logs for errors [Source 3].\n4.  **Verify Dependencies:** Check the availability of upstream dependencies, specifically PostgreSQL and Redis [Source 3].\n5.  **Correlate with Deployments:** Determine if the issue began immediately following a production deployment [Source 3].\n\n## Recommended Resolution\nResolution depends on the identified root cause:\n*   **If caused by readiness probe failures:** Investigate the cause of the probe failure (e.g., database initialization delays) [Source 1].\n*   **If caused by memory pressure:** Review application memory usage and ensure it is adequately profiled under the observed workload [Source 2].\n*   **If caused by a recent deployment:** Consider a rollback to the previous stable version if the new deployment is failing to pass readiness checks [Source 1].\n\n*Note: Do not perform production changes without documented approval or following established escalation instructions.*\n\n## Evidence\n*   [Source 1] (Readiness probe failures despite \"running\" status; database initialization delays)\n*   [Source 2] (Memory pressure causing restarts and intermittent 503s)\n*   [Source 3] (General investigation procedure for 503 errors)\n*   [Source 5] (Confirmation that running pods may fail readiness probes)\n\n## Limitations\nThe provided documentation does not contain specific commands to execute for these checks, nor does it provide the specific configuration files for your environment. You must rely on standard Kubernetes and NGINX diagnostic tools to perform the steps outlined in the \"Troubleshooting Steps\" section.",
+      "fact_coverage": 0.75,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Running does not mean ready",
+        "Readiness probes",
+        "Service endpoints",
+        "Ingress availability"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-004",
+      "question": "Our API latency is increasing and database connection acquisition is timing out, but PostgreSQL is reachable. What could explain this?",
+      "answer": "## Problem Understanding\nYou are experiencing increased API latency and database connection acquisition timeouts, despite PostgreSQL remaining reachable and operational. This pattern matches a known issue where application instances are unable to obtain connections from their local pools to process incoming requests [Source 1, Source 3, Source 5].\n\n## Possible Causes\n*   **Confirmed Cause:** PostgreSQL connection pool saturation across API instances [Source 2, Source 3].\n*   **Hypothesis:** Increased concurrent database-dependent requests exceeded the maximum connection pool size (configured at 20 per instance), causing requests to wait longer than the 5-second acquisition timeout [Source 3].\n*   **Contributing Factor:** Increased application traffic correlated with higher connection demand [Source 2].\n*   **Potential Factor:** Slow queries may be increasing the duration that connections remain occupied, further contributing to pool exhaustion [Source 4].\n\n## Troubleshooting Steps\n1.  **Verify Connection Utilization:** Check current connection utilization across all API instances to confirm if they are reaching the maximum pool limit [Source 1, Source 3].\n2.  **Monitor Acquisition Timeouts:** Review logs for connection acquisition failures exceeding the 5-second threshold [Source 3, Source 4].\n3.  **Correlate Traffic and Demand:** Compare current API request volume against database connection demand to determine if the saturation is driven by traffic spikes [Source 2].\n4.  **Analyze Query Performance:** Investigate if specific slow queries are holding connections open longer than expected [Source 4].\n\n## Recommended Resolution\nThe documented resolution for this issue involves reducing application connection usage [Source 2]. \n\n**Note:** Any changes to the connection pool size must account for the total number of application instances and all other database consumers [Source 4]. Do not perform a database restart, as it is not an appropriate first response to connection acquisition timeouts [Source 4].\n\n## Evidence\n*   [Source 1]: Symptoms (latency, timeouts, reachable DB).\n*   [Source 2]: Timeline and identification of connection pool saturation.\n*   [Source 3]: Root cause (pool size of 20, 5-second timeout).\n*   [Source 4]: Contributing factors (slow queries, pool size considerations).\n*   [Source 5]: Incident summary and context.\n\n## Limitations\nWhile the provided documentation identifies connection pool saturation as the root cause for this specific symptom pattern, it does not provide the specific commands or configuration files required to adjust the pool size or monitor current utilization. Further investigation into your specific application's configuration management system is required to implement changes.",
+      "fact_coverage": 0.75,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Connection pool saturation",
+        "20 connections per instance",
+        "5-second connection timeout",
+        "PostgreSQL can remain available"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-005",
+      "question": "What caused the API 503 incident on November 18, 2026?",
+      "answer": "## Problem Understanding\nOn November 18, 2026, Nexora Cloud experienced a production incident where the FastAPI backend intermittently returned HTTP 503 Service Unavailable responses following a production deployment [Source 1].\n\n## Possible Causes\n*   **Confirmed Cause:** The incident was caused by a database initialization delay that prevented newly deployed API pods from passing readiness probes [Source 3].\n*   **Hypothesis:** The failure was directly linked to the production deployment initiated at 09:00 UTC, as the readiness probe failures and subsequent 503 errors occurred immediately following the deployment of new API pods [Source 1, Source 3].\n\n## Troubleshooting Steps\nBased on the incident documentation, the following steps were taken to diagnose the issue:\n1.  **Monitor Deployment Timing:** Verify if the issue began immediately after a deployment [Source 5].\n2.  **Check Kubernetes Pod Status:** Inspect the readiness state of the pods [Source 1, Source 5].\n3.  **Review Readiness Probes:** Identify if probes are failing for newly deployed instances [Source 1, Source 3].\n4.  **Investigate Dependencies:** Identify delays in upstream dependencies, such as database initialization [Source 3, Source 5].\n\n## Recommended Resolution\nThe incident was resolved by performing a rollback to the previous stable version of the application [Source 3].\n\n## Evidence\n*   [Source 1]: Incident INC-2026-014 details, date, and initial observation of readiness probe failures.\n*   [Source 3]: Incident timeline confirming the database initialization delay and the resolution via rollback.\n*   [Source 5]: General troubleshooting procedures for HTTP 503 errors during deployments.\n\n## Limitations\nThe provided documentation confirms the root cause for the November 18, 2026 incident (INC-2026-014). Note that this incident is distinct from the memory pressure incident (INC-2026-034) that occurred on December 2, 2026 [Source 2]. No further investigation is required for the November 18 incident as it is marked as resolved [Source 1].",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.75,
+      "semantic_matched_facts": [
+        "Readiness configuration",
+        "Startup database initialization",
+        "Pods running but not ready"
+      ],
+      "semantic_missing_facts": [
+        "Database connection pool exhaustion was not the cause"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-006",
+      "question": "Users are receiving HTTP 401 after JWT key rotation. Some API instances accept the tokens while others reject them. What should we investigate?",
+      "answer": "## Problem Understanding\nUsers are experiencing HTTP 401 errors following a JWT key rotation. The issue is characterized by inconsistent behavior where some API instances accept tokens while others reject them.\n\n## Possible Causes\n*   **Confirmed Cause:** Inconsistent JWT verification key configuration across API instances [Source 1], [Source 2].\n*   **Hypothesis:** API instances rejecting tokens are likely using an outdated verification key that is incompatible with the new signing key used by the authentication service [Source 2], [Source 5].\n*   **Hypothesis:** Signature validation failures are occurring because the verification configuration was not synchronized across all application instances before the new key became active [Source 2].\n\n## Troubleshooting Steps\n1.  **Verify Signature Validation:** Confirm if the HTTP 401 errors are caused by signature validation failures rather than token expiration [Source 3], [Source 4]. Note that decoding a JWT does not validate its signature [Source 3], [Source 4].\n2.  **Audit Verification Configuration:** Compare the verification key versions currently deployed across all API instances to identify which instances are using outdated configurations [Source 1].\n3.  **Check Configuration Synchronization:** Investigate whether the signing and verification key configurations were successfully synchronized across all relevant application instances [Source 2].\n4.  **Validate Compatibility:** Ensure that the verification configuration on all API instances is compatible with the specific key used by the authentication service to sign the tokens [Source 4].\n\n## Recommended Resolution\nEnsure that all API instances are updated to use the current, correct verification key that corresponds to the new signing key issued by the authentication service [Source 2], [Source 4]. Configuration synchronization must be completed across all relevant application instances to restore consistent authentication [Source 1], [Source 2].\n\n## Evidence\n*   [Source 1]: Confirms inconsistent verification key versions as a cause.\n*   [Source 2]: Explains that API instances using previous verification keys cannot validate new tokens.\n*   [Source 3]: Notes that decoding a JWT does not validate its signature.\n*   [Source 4]: Clarifies that verification configuration must be compatible with the signing key.\n*   [Source 5]: Summarizes the incident as a failure to synchronize verification keys during rotation.\n\n## Limitations\nThe provided documentation describes a past incident (INC-2026-028) and does not contain real-time logs or current system state information for your specific environment. You must verify the current configuration state of your specific API instances to confirm if this matches the documented historical root cause.",
+      "fact_coverage": 0.5,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Signing and verification key mismatch",
+        "Inconsistent API instance configuration",
+        "JWT signature validation failures",
+        "Check key rotation"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-007",
+      "question": "Our background jobs are accumulating in the queue, but Redis is healthy. What should we investigate next?",
+      "answer": "## Problem Understanding\nYou are experiencing an accumulation of background jobs in the queue, despite the Redis infrastructure being healthy.\n\n## Possible Causes\nBased on the provided documentation, the following hypotheses may explain why jobs are not being processed:\n\n*   **Worker Availability:** There may be no available workers, or the `worker-deployment` may have insufficient replicas [Source 1].\n*   **Connectivity Issues:** Workers may be unable to connect to Redis or other required dependencies [Source 1].\n*   **Resource/Performance Constraints:** Workers may be busy processing long-running jobs, or job execution may be blocked by a downstream dependency [Source 1].\n*   **Worker Instability:** Frequent pod restarts may be causing inconsistent processing [Source 5].\n\n## Troubleshooting Steps\nTo diagnose the issue, perform the following steps in order:\n\n1.  **Check Queue Metrics:** Examine the current queue depth and the age of the oldest job [Source 1].\n2.  **Inspect Worker Deployment:** Check the `worker-deployment` for desired vs. available replicas, pod readiness, and container restart counts [Source 1, Source 2].\n3.  **Review Logs:** Inspect worker execution logs and application startup logs for errors [Source 1, Source 2].\n4.  **Verify Dependencies:** Check the health of PostgreSQL and other required downstream dependencies [Source 1].\n5.  **Analyze Throughput:** Compare the incoming job volume against the current processing throughput to determine if the system is under-provisioned [Source 1].\n6.  **Check Resource Utilization:** Review resource utilization metrics for the worker pods [Source 2].\n\n## Recommended Resolution\nA resolution cannot be provided at this time. You must first complete the diagnostic steps above to identify which of the possible causes is responsible for the queue accumulation. Do not assume Redis is the cause simply because jobs are pending [Source 1].\n\n## Evidence\n*   [Source 1] background_worker_queue_processing_guide.md (Possible explanations and investigation steps)\n*   [Source 2] background_worker_queue_processing_guide.md (Worker deployment inspection details)\n*   [Source 5] background_worker_queue_processing_guide.md (Symptoms of worker pod restarts)\n\n## Limitations\nThe current evidence does not provide specific commands to query the queue or check pod status, nor does it provide instructions for scaling the `worker-deployment`. Further investigation into the worker logs and resource metrics is required to isolate the specific root cause.",
+      "fact_coverage": 1.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Worker availability",
+        "Pod readiness",
+        "Queue depth and oldest-job age",
+        "Worker logs",
+        "Downstream dependencies"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-008",
+      "question": "Can we flush Redis to resolve stale API responses?",
+      "answer": "## Problem Understanding\nYou are inquiring whether flushing Redis is an appropriate action to resolve stale API responses.\n\n## Possible Causes\nThe provided documentation identifies \"Stale API responses\" as an observation that requires investigation [Source 1]. Possible causes for stale data include:\n*   Issues with key expiration policies [Source 3].\n*   Issues with cache invalidation behavior [Source 3].\n*   Discrepancies between Redis values and PostgreSQL records [Source 1, Source 3].\n*   Recent application changes [Source 3].\n\n## Troubleshooting Steps\nTo investigate stale API responses, follow these steps:\n1.  **Identify the affected cache key** [Source 3].\n2.  **Verify the corresponding PostgreSQL record** to confirm the source-of-truth data [Source 3].\n3.  **Check the key's expiration policy** [Source 3].\n4.  **Review cache invalidation behavior** [Source 3].\n5.  **Inspect recent application changes** [Source 3].\n\n## Recommended Resolution\n**Do not flush Redis as a first troubleshooting step** [Source 1, Source 2]. \n\nFlushing the cache is a restricted action that requires appropriate authorization [Source 2]. Furthermore, a cache flush may cause a significant increase in PostgreSQL traffic as the system attempts to retrieve data that was previously cached [Source 2]. You must confirm the source-of-truth data before modifying or invalidating any cache entries [Source 3].\n\n## Evidence\n*   [Source 1]: Redis troubleshooting decision guide.\n*   [Source 2]: Operational safety requirements and risks of flushing cache.\n*   [Source 3]: Investigation steps for stale cached data.\n\n## Limitations\nThe provided documentation does not contain instructions on how to perform a cache flush, nor does it provide the specific authorization process required to obtain approval for such an action. The current evidence only provides the investigation path for stale data; it does not confirm that a flush would resolve the issue.",
+      "fact_coverage": 0.8,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Identify affected cache key",
+        "Verify PostgreSQL source of truth",
+        "Inspect expiration and invalidation",
+        "Cache flush requires authorization",
+        "Potential database traffic increase"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-011",
+      "question": "How many PostgreSQL connections could five API instances theoretically consume using their configured maximum connection pools?",
+      "answer": "## Problem Understanding\nYou are inquiring about the theoretical maximum number of PostgreSQL connections that five API instances can consume based on their configured maximum connection pool settings.\n\n## Possible Causes\n*   **Confirmed Fact:** Each API instance is configured with a maximum pool size of 20 connections [Source 2], [Source 4].\n*   **Confirmed Fact:** For five API instances, the combined theoretical maximum application pool capacity is 100 connections [Source 1], [Source 2].\n\n## Troubleshooting Steps\n*   **Verify Instance Count:** Confirm the current number of running API instances, as the total demand scales with the number of active instances [Source 2].\n*   **Monitor Capacity:** Ensure that the total connection demand from all application services and administrative workloads does not exceed the PostgreSQL database's configured connection limits [Source 1], [Source 2].\n\n## Recommended Resolution\nNo resolution is required for this inquiry as it is a calculation of theoretical capacity. However, if you are experiencing connection issues, do not increase the pool size without first verifying the PostgreSQL database's connection limits, as this may exacerbate existing problems [Source 1].\n\n## Evidence\n*   [Source 1]\n*   [Source 2]\n*   [Source 4]\n\n## Limitations\nThe provided information identifies the theoretical maximum for the API instances specifically. It is unknown what the total PostgreSQL connection limit is for the database server itself, nor is it known how many additional connections are consumed by other services, administrative tasks, or background workloads [Source 1].",
+      "fact_coverage": 0.5,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "20 connections per instance",
+        "Five instances",
+        "100 theoretical application connections",
+        "Other consumers also use connections"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-012",
+      "question": "After deployment, API pods are running but ingress has fewer healthy endpoints. What should the engineer check?",
+      "answer": "## Problem Understanding\nYou are observing a scenario where API pods are in a \"running\" state following a deployment, but the Ingress controller reports a reduced number of healthy backend endpoints.\n\n## Possible Causes\n*Hypotheses (require investigation):*\n* **Readiness Probe Failures:** Pods may be running but failing readiness checks, preventing them from being added to the Ingress load balancer [Source 1], [Source 5].\n* **Application Startup Failure:** The application may have failed to start correctly or is experiencing initialization delays (e.g., database connection issues) [Source 1], [Source 2], [Source 5].\n* **Dependency Unavailability:** Upstream dependencies such as PostgreSQL or Redis may be unavailable or slow to respond [Source 1], [Source 2], [Source 3].\n* **Infrastructure Capacity:** Exhaustion of infrastructure capacity [Source 2].\n* **Connection Pool Exhaustion:** Active connection pools may be fully utilized [Source 3].\n\n*Confirmed Causes:*\n* None. Per the provided evidence, hypotheses must not be treated as confirmed root causes until supporting evidence is gathered [Source 3].\n\n## Troubleshooting Steps\n1. **Check Pod Readiness Status:** Inspect Kubernetes pod status and specifically review readiness probe events to confirm if pods are passing health checks [Source 1], [Source 3], [Source 5].\n2. **Inspect Logs:** Review API container logs for startup errors or initialization delays (e.g., database connection issues) and check NGINX Ingress controller logs for backend availability details [Source 1], [Source 2], [Source 5].\n3. **Verify Dependencies:** Check the availability and health of PostgreSQL and Redis [Source 1], [Source 2], [Source 3].\n4. **Review Service Endpoints:** Inspect Kubernetes service endpoints to confirm which pods are currently registered as healthy [Source 3].\n5. **Analyze Deployment Context:** Compare HTTP error rates and healthy endpoint counts before and after the deployment to confirm the scope of the issue [Source 1], [Source 2].\n6. **Check Infrastructure:** Verify AWS load balancer health status and overall infrastructure capacity [Source 2].\n\n## Recommended Resolution\nThe provided documentation does not contain a specific resolution for this issue. Do not perform production changes without documented approval or escalation instructions [Source 3]. If the issue is confirmed to be a deployment failure, follow established rollback procedures if approved [Source 4].\n\n## Evidence\n* [Source 1] production_deployment_runbook.md\n* [Source 2] api_error_troubleshooting_guide.md\n* [Source 3] operational_troubleshooting_escalation_sop.md\n* [Source 4] incident_api_503_postmortem.md\n* [Source 5] incident_api_503_postmortem.md\n\n## Limitations\nThe provided context does not contain specific commands to execute or the exact configuration parameters for your environment. Additionally, while \"running\" status is mentioned, the specific criteria for your readiness probes are unknown and must be verified against your cluster configuration.",
+      "fact_coverage": 0.8,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Readiness probes",
+        "Pod readiness",
+        "Service endpoints",
+        "Startup logs",
+        "Deployment rollout"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-013",
+      "question": "What should a client do when it receives HTTP 429 repeatedly?",
+      "answer": "## Problem Understanding\nClients are receiving repeated HTTP 429 (Too Many Requests) errors, indicating that request limits have been exceeded [Source 4]. This may occur during periods of high traffic or normal usage, and retry attempts may continue to fail [Source 2, Source 3, Source 4].\n\n## Possible Causes\n*   **Confirmed Causes:** The client has exceeded an applicable request limit [Source 4].\n*   **Hypotheses:**\n    *   Client is retrying immediately without respecting server-provided guidance [Source 3].\n    *   Unexpected traffic spikes or request bursts [Source 2, Source 5].\n    *   Retry loops are generating excessive requests [Source 2].\n    *   Incorrect rate-limit configuration or recent policy changes [Source 2, Source 5].\n    *   Multiple application components are sharing the same client identity [Source 5].\n\n## Troubleshooting Steps\n1.  **Identify Scope:** Determine if the 429 error affects one client or multiple clients [Source 1].\n2.  **Analyze Frequency:** Inspect the request frequency and correlate request bursts with rate-limit thresholds [Source 1].\n3.  **Review Configuration:** Review the rate-limit configuration for the specific endpoint, client, and environment [Source 2, Source 4].\n4.  **Check Retry Logic:** Verify if automated retry loops are present and if the client is respecting the `Retry-After` header when provided [Source 2, Source 3].\n5.  **Deployment Check:** If the issue occurred after a deployment, compare application behavior and configuration changes against the previous state [Source 1, Source 3].\n\n## Recommended Resolution\nClients should implement the following behaviors to resolve repeated 429 errors during retries:\n*   Respect the `Retry-After` header when supplied by the server [Source 3].\n*   Implement exponential backoff for eligible retries [Source 3].\n*   Add random jitter to retry attempts to avoid synchronized bursts [Source 3].\n*   Set a maximum retry count [Source 3].\n*   Avoid retrying permanent client errors [Source 3].\n\n## Evidence\n*   [Source 1] api_rate_limiting_traffic_management.md\n*   [Source 2] api_error_troubleshooting_guide.md\n*   [Source 3] api_rate_limiting_traffic_management.md\n*   [Source 4] api_rate_limiting_traffic_management.md\n*   [Source 5] api_rate_limiting_traffic_management.md\n\n## Limitations\nThe exact rate-limit policy depends on the specific endpoint, client, and environment, which are not provided in the current context [Source 4]. Additionally, header availability and naming may vary by endpoint and configuration [Source 5]. If the issue is associated with a recent production deployment, refer to the document DEPLOY-001 (not provided) [Source 3]. Database-specific diagnostics require the `DB-001 — PostgreSQL Operations Guide` (not provided) [Source 2].",
+      "fact_coverage": 1.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Retry-After",
+        "Exponential backoff",
+        "Jitter",
+        "Maximum retry count"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-014",
+      "question": "What is the difference between a Redis cache miss and Redis being unavailable?",
+      "answer": "## Problem Understanding\nYou are asking for the distinction between a Redis cache miss and Redis being unavailable.\n\n## Possible Causes\nBased on the provided documentation, these are distinct states:\n\n*   **Cache Miss:** A state where a specific requested key does not exist in the Redis cache [Source 1], [Source 3]. This is a normal operational occurrence handled by the application's cache-miss logic (retrieving data from PostgreSQL) [Source 1].\n*   **Redis Unavailable:** A state where the Redis service itself cannot be reached or is not functioning. This is categorized as a \"Redis Connection Failure\" or \"Redis unavailable\" observation [Source 1], [Source 4].\n\n## Troubleshooting Steps\nTo distinguish between these states, follow these diagnostic directions:\n\n1.  **Check for Cache Misses:**\n    *   Review cache hit and miss metrics [Source 2].\n    *   Correlate cache misses with PostgreSQL query volume and API latency [Source 2], [Source 4].\n    *   Investigate key generation, expiration policies, and invalidation logic [Source 4].\n2.  **Check for Redis Unavailability:**\n    *   Investigate the infrastructure layer, specifically the pod, service, network, and connection errors [Source 4].\n    *   Verify if the application is experiencing connection failures [Source 1].\n\n## Recommended Resolution\n*   **For Cache Misses:** Ensure that key naming is consistent, expiration policies are correctly defined, and invalidation occurs when source data changes [Source 1].\n*   **For Redis Unavailability:** Follow the investigation direction for connection errors (pod, service, network) [Source 4]. \n*   **Warning:** Do not flush Redis as a first troubleshooting step [Source 4].\n\n## Evidence\n*   [Source 1] Redis Cache Operations Guide (Cache Miss definition and handling).\n*   [Source 2] Redis Cache Operations Guide (Investigation of metrics).\n*   [Source 3] Redis Cache Operations Guide (Request flow and cache-aside pattern).\n*   [Source 4] Redis Cache Operations Guide (Troubleshooting Decision Guide).\n\n## Limitations\nThe provided documentation does not contain specific commands or logs to verify the status of the Redis service (e.g., `redis-cli ping` or specific Kubernetes commands). The information provided is limited to high-level investigation directions.",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Missing key",
+        "Database fallback",
+        "Cache miss is not an outage",
+        "Connection failure indicates availability problem"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-015",
+      "question": "API pods are repeatedly OOMKilled and the service returns intermittent 503 responses. What evidence should be collected before changing memory limits?",
+      "answer": "## Problem Understanding\nThe API pods are experiencing repeated `OOMKilled` events, leading to a reduction in healthy replicas and intermittent HTTP 503 responses [Source 2], [Source 3].\n\n## Possible Causes\n*   **Hypothesis (Memory Pressure):** The containers are exceeding their configured memory limits, resulting in termination by Kubernetes [Source 2], [Source 5].\n*   **Hypothesis (Reduced Availability):** The intermittent 503 responses are a secondary symptom caused by the reduction in healthy API instances due to pod restarts [Source 2], [Source 5].\n*   **Hypothesis (Alternative Causes for 503):** While memory pressure is observed, HTTP 503 errors can also be caused by readiness failures, database connection pool saturation, or upstream dependency failures [Source 5].\n\n## Troubleshooting Steps\nBefore modifying memory limits, the following evidence must be collected to ensure the root cause is understood:\n\n1.  **Inspect Container Termination Reasons:** Verify the specific reason for container termination via Kubernetes events [Source 5].\n2.  **Analyze Resource Metrics:** Review memory utilization trends to confirm if usage is consistently approaching or exceeding configured container limits [Source 3], [Source 5].\n3.  **Correlate Workload Activity:** Compare `OOMKilled` events against application workload activity to determine if spikes in traffic or specific processes correlate with memory exhaustion [Source 1].\n4.  **Review Logs:** Examine container logs for errors that may indicate memory leaks or abnormal application behavior [Source 5].\n5.  **Check Service Endpoints:** Verify the status of Kubernetes service endpoints to confirm if the 503 responses are directly tied to the reduced number of healthy replicas [Source 4], [Source 5].\n\n## Recommended Resolution\nDo not increase memory limits at this time. Increasing memory limits without understanding the underlying workload behavior may only delay the recurrence of the issue [Source 1]. Any changes to production configurations must follow documented approval or escalation instructions [Source 4].\n\n## Evidence\n*   [Source 1] (Lessons learned regarding memory utilization and workload correlation)\n*   [Source 2] (Incident summary and impact of OOMKilled events)\n*   [Source 3] (Observed symptoms including 503s and restart counts)\n*   [Source 4] (Troubleshooting procedures and escalation requirements)\n*   [Source 5] (Technical findings regarding OOMKilled events and 503 causes)\n\n## Limitations\nThe provided context does not include the specific application logs or current resource utilization metrics for your environment. Additionally, while memory pressure is a confirmed symptom, it is unknown if other factors (such as database connection pool saturation or readiness probe failures) are contributing to the 503 responses, as these require separate investigation paths [Source 5].",
+      "fact_coverage": 0.8333,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "OOMKilled events",
+        "Memory utilization",
+        "Configured limits",
+        "Application logs",
+        "Workload profiling",
+        "Approval"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-016",
+      "question": "A user reports that a background job was accepted by the API but the expected report was never generated. Does API acceptance confirm successful job execution?",
+      "answer": "## Problem Understanding\nA user reports that a background job was accepted by the API, but the expected report was not generated. You are asking if API acceptance confirms that the job was successfully executed.\n\n## Possible Causes\n*   **Confirmed Fact:** API acceptance does **not** guarantee successful job completion [Source 1].\n*   **Hypothesis:** The job may have failed during the execution phase (steps 5–8 of the job lifecycle) [Source 1].\n*   **Hypothesis:** The job may be stuck in the queue, experiencing worker interruption, or failing due to downstream dependency latency [Source 1, Source 5].\n\n## Troubleshooting Steps\n1.  **Verify Job Status:** Check the background job records in the PostgreSQL database to determine if the job is marked as \"completed\" or \"failed\" [Source 1, Source 3].\n2.  **Analyze Worker Metrics:** Compare the job arrival rate against the completion rate and worker utilization to identify potential bottlenecks [Source 5].\n3.  **Check Worker Logs:** Inspect the `worker-deployment` logs in the Kubernetes cluster to identify errors occurring during the execution phase [Source 1].\n4.  **Investigate Dependencies:** Check for latency or errors in downstream services or the database that the worker relies on to generate the report [Source 3, Source 5].\n\n## Recommended Resolution\nThe provided documentation does not contain a specific resolution for this issue. Do not attempt to increase worker replicas or modify production configurations without documented approval or further investigation into the root cause [Source 5].\n\n## Evidence\n*   [Source 1] Background Job Lifecycle and API acknowledgment behavior.\n*   [Source 3] Database role in storing background job records.\n*   [Source 5] Investigation metrics for background worker issues.\n\n## Limitations\nThe provided information does not include specific commands to query the job status in the database or the specific log aggregation tool used by the company. Further investigation is required to determine why the specific job failed.",
+      "fact_coverage": 0.75,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Acceptance is not completion",
+        "Queue processing",
+        "Worker execution",
+        "Job status"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-019",
+      "question": "What information must be included when escalating a production incident to another engineering team?",
+      "answer": "## Problem Understanding\nYou are inquiring about the mandatory information required when escalating a production incident to another engineering team within the company.\n\n## Possible Causes\nNot applicable. This request is for procedural information rather than a technical diagnosis.\n\n## Troubleshooting Steps\nNot applicable.\n\n## Recommended Resolution\nWhen escalating a production incident, you must provide the following information as defined in the company's Operational Troubleshooting and Escalation SOP:\n\n*   **Incident ID:** Unique identifier, if available [Source 1].\n*   **Severity:** SEV-1 to SEV-4 [Source 1].\n*   **Environment:** Production, staging, or development [Source 1].\n*   **Affected Service:** Service or endpoint name [Source 1].\n*   **Start Time:** Approximate start time and timezone [Source 1].\n*   **Symptoms:** Observed errors and user impact [Source 1].\n*   **Recent Changes:** Deployments or configuration changes [Source 1].\n*   **Evidence:** Relevant logs, metrics, and events [Source 1].\n*   **Actions Taken:** Troubleshooting steps already performed [Source 1].\n*   **Current Status:** Active, mitigated, or resolved [Source 1].\n*   **Assistance Needed:** Specific support required [Source 1].\n\nAdditionally, for API-specific incidents, you should collect the HTTP status code, request correlation ID, API latency observations, and observations regarding database and infrastructure health [Source 5].\n\n**Important Security Constraint:** You must not include passwords, access tokens, or sensitive customer information in any incident report [Source 4], [Source 5].\n\n## Evidence\n[Source 1], [Source 4], [Source 5]\n\n## Limitations\nThe provided documentation outlines the requirements for incident handoff and escalation, but it does not specify the communication channel (e.g., Slack, Jira, email) through which these details must be submitted.",
+      "fact_coverage": 0.7143,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Incident ID and severity",
+        "Affected service and environment",
+        "Timeline",
+        "Evidence",
+        "Actions taken",
+        "Assistance required",
+        "No secrets"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-020",
+      "question": "Should engineers increase the PostgreSQL connection pool size whenever API connection timeouts occur?",
+      "answer": "## Problem Understanding\nYou are asking whether engineers should automatically increase the PostgreSQL connection pool size when API connection timeouts occur.\n\n## Possible Causes\n*   **Hypothesis:** Increasing the pool size without verification is discouraged [Source 1], [Source 3].\n*   **Confirmed Fact:** Connection pool saturation occurs when all available connections are occupied, preventing new requests from obtaining a connection [Source 3].\n*   **Confirmed Fact:** Increasing the pool size without checking PostgreSQL's connection limits and the overall workload can exacerbate the problem [Source 1], [Source 3].\n*   **Confirmed Fact:** Connection pool saturation and database unavailability are distinct failure conditions [Source 1], [Source 5].\n\n## Troubleshooting Steps\nBefore considering any configuration changes, perform the following diagnostic steps:\n1.  **Check active API instances:** Determine the current number of running instances [Source 3].\n2.  **Inspect database connection utilization:** Review how many connections are currently in use [Source 3].\n3.  **Review application connection pool metrics:** Analyze the performance of the pool [Source 3].\n4.  **Identify long-running database queries:** Determine if slow queries are causing connections to remain occupied longer than expected [Source 3], [Source 5].\n5.  **Check for connection leaks:** Verify if connections remain open longer than expected [Source 3].\n6.  **Review recent traffic:** Assess if there has been a significant increase in workload [Source 3].\n\n## Recommended Resolution\nDo not increase the pool size as a default response to connection timeouts. Any adjustment to the pool size must account for the total number of application instances, other database consumers, and the PostgreSQL connection limit [Source 1], [Source 5]. Database administrators must ensure PostgreSQL has sufficient capacity for all services and operational workloads before modifying pool settings [Source 4].\n\n## Evidence\n*   [Source 1]: Warning against increasing pool size without checking limits.\n*   [Source 2]: Context on previous connection pool saturation incident.\n*   [Source 3]: Investigation steps for connection pool saturation.\n*   [Source 4]: Guidelines on connection pool management and capacity.\n*   [Source 5]: Lessons learned regarding pool saturation and monitoring.\n\n## Limitations\nThe provided documentation does not specify the exact PostgreSQL connection limit for your environment, nor does it provide the specific command-line instructions to check current connection utilization. These values must be verified by your database administration team.",
+      "fact_coverage": 0.4,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.8,
+      "semantic_matched_facts": [
+        "Do not increase blindly",
+        "Inspect pool utilization",
+        "Check slow queries",
+        "Consider total connection capacity"
+      ],
+      "semantic_missing_facts": [
+        "Approval"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-021",
+      "question": "After a deployment, API pods are running but not ready. PostgreSQL is healthy. What is the most relevant incident precedent and what should be investigated?",
+      "answer": "## Problem Understanding\nYou are experiencing a post-deployment scenario where API pods are in a \"running\" state but are not \"ready,\" despite PostgreSQL being confirmed as healthy.\n\n## Possible Causes\nBased on the provided documentation, the following are possible causes for API pods failing to reach a \"ready\" state:\n\n*   **Readiness Probe Failures:** This is a confirmed potential cause [Source 1], [Source 3], [Source 4].\n*   **Application Startup Failure:** The application may have failed to initialize correctly [Source 3], [Source 4].\n*   **Dependency Issues:** While PostgreSQL is healthy, other upstream dependencies (such as Redis) may be unavailable [Source 3], [Source 4].\n*   **Ingress/Load Balancer Configuration:** The NGINX Ingress may lack healthy backend endpoints [Source 3], [Source 4].\n*   **Infrastructure Capacity:** Exhaustion of infrastructure resources [Source 3].\n\n## Troubleshooting Steps\nFollow these steps to diagnose the issue:\n\n1.  **Verify Readiness Probes:** Check the Kubernetes readiness probe results to confirm if they are failing [Source 3], [Source 4].\n2.  **Inspect Pod Status:** Check pod status, specifically looking for readiness and restart counts [Source 3], [Source 4].\n3.  **Review Logs:** Inspect API container startup logs for errors [Source 3], [Source 4].\n4.  **Check Ingress:** Inspect NGINX Ingress controller logs to see if it can reach the backend endpoints [Source 3], [Source 4].\n5.  **Verify Dependencies:** Confirm the availability of Redis, as PostgreSQL has already been verified [Source 3], [Source 4].\n6.  **Correlate with Deployment:** Confirm if the issue began immediately following the recent deployment [Source 3], [Source 4].\n\n## Recommended Resolution\nThe provided documentation does not contain a specific resolution for your current state. If readiness probes are failing due to a deployment, the `incident_api_503_postmortem.md` notes that a rollback to the previous stable version was the approved resolution in a similar past incident [Source 1]. **Do not perform a rollback without documented approval or following established escalation instructions.**\n\n## Evidence\n*   [Source 1]: Incident precedent regarding API readiness probe failures and deployment rollbacks.\n*   [Source 3]: Troubleshooting procedure for API errors and readiness probe failures.\n*   [Source 4]: Deployment failure handling procedures for HTTP 503 scenarios.\n\n## Limitations\n*   It is unknown if your current issue is caused by the same root cause as the incident documented in [Source 1].\n*   The specific error messages within your API container logs are unknown.\n*   The status of Redis (an upstream dependency) is unknown.\n*   The documentation does not provide instructions for modifying production configurations to fix readiness probe failures; any such changes require adherence to company escalation policies.",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.75,
+      "semantic_matched_facts": [
+        "INC-001",
+        "Startup initialization",
+        "PostgreSQL healthy does not rule out readiness failure"
+      ],
+      "semantic_missing_facts": [
+        "Readiness probe timing"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-022",
+      "question": "How can engineers distinguish database connection pool saturation from PostgreSQL unavailability?",
+      "answer": "## Problem Understanding\nYou are asking how to distinguish between database connection pool saturation and PostgreSQL unavailability. The provided documentation explicitly states that these are different failure conditions [Source 1], [Source 2].\n\n## Possible Causes\n*   **Connection Pool Saturation (Hypothesis):** Occurs when all available connections in the application pool are occupied, preventing new requests from obtaining a connection [Source 3].\n*   **PostgreSQL Unavailability (Hypothesis):** A condition where the database server itself is unreachable or unable to process requests, distinct from the application's inability to acquire a connection from its pool [Source 1], [Source 2].\n\n## Troubleshooting Steps\nTo distinguish between these conditions, perform the following investigations:\n\n1.  **Verify Database Availability:** Confirm if the PostgreSQL instance is reachable and operational. In past incidents, this was a distinct step from identifying pool saturation [Source 5].\n2.  **Inspect Connection Utilization:** Review database connection utilization metrics to see if the database is overwhelmed by application demand despite being reachable [Source 2], [Source 3].\n3.  **Review Pool Metrics:** Examine application connection pool metrics to determine if the pool has reached its configured maximum capacity (e.g., 20 connections per API instance) [Source 3], [Source 4].\n4.  **Analyze Latency and Errors:** Investigate API latency and database connection timeout errors together. Connection pool saturation is often associated with slow API responses, increased HTTP 5xx errors, and requests waiting for available connections [Source 2], [Source 3].\n5.  **Identify Long-Running Queries:** Check for long-running database queries, as these can increase the duration that connections remain occupied, contributing to saturation [Source 2], [Source 3].\n\n## Recommended Resolution\n*   **If Connection Pool Saturation is confirmed:** Do not increase the pool size without first verifying the PostgreSQL connection limit and the total workload from all consumers [Source 1], [Source 3].\n*   **If PostgreSQL is unavailable:** A database restart is not an appropriate first response to connection timeout errors [Source 2].\n*   **General:** Ensure that database connection utilization and API latency are investigated concurrently [Source 2].\n\n## Evidence\n*   [Source 1]\n*   [Source 2]\n*   [Source 3]\n*   [Source 4]\n*   [Source 5]\n\n## Limitations\nThe provided documentation does not contain specific diagnostic commands or tools to verify PostgreSQL availability (e.g., specific `ping` or `psql` commands). Additionally, while the documents list symptoms of saturation, they do not provide a definitive checklist of symptoms for PostgreSQL unavailability, other than noting it is a distinct state from saturation.",
+      "fact_coverage": 0.25,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Pool saturation can occur while PostgreSQL is reachable",
+        "Connection acquisition timeout",
+        "Database health and connectivity",
+        "Different failure conditions"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-023",
+      "question": "The API returns HTTP 503, Redis is healthy, and several pods are restarting with OOMKilled events. What is the strongest documented explanation?",
+      "answer": "## Problem Understanding\nThe API is returning HTTP 503 errors, and there are multiple pods experiencing `OOMKilled` events. You are seeking the strongest documented explanation for these combined symptoms.\n\n## Possible Causes\n*   **Hypothesis (Memory Pressure):** The `OOMKilled` events indicate that containers were terminated due to exceeding configured memory limits [Source 2]. This reduction in the number of healthy application instances can lead to HTTP 503 errors [Source 2].\n*   **Hypothesis (Independent Failures):** HTTP 503 errors can also be caused by readiness probe failures, ingress routing issues, or upstream dependency unavailability [Source 1], [Source 4]. \n*   **Note:** HTTP 503 does not automatically indicate memory pressure [Source 2]. A high restart count alone does not establish the root cause [Source 2].\n\n## Troubleshooting Steps\n1.  **Inspect Termination Reasons:** Review Kubernetes events and container termination reasons to confirm the `OOMKilled` status is the primary driver of the pod restarts [Source 2].\n2.  **Analyze Resource Metrics:** Examine resource metrics to determine if the pods are consistently hitting memory limits [Source 2].\n3.  **Check Pod Health:** Verify the current number of healthy API instances to see if the reduction in capacity is sufficient to trigger the 503 errors [Source 2].\n4.  **Review Logs:** Inspect API container logs for application-level errors that may correlate with the memory usage or restart events [Source 1], [Source 2].\n5.  **Verify Ingress/Endpoints:** Confirm if the Ingress controller has healthy backend endpoints available to receive traffic [Source 1], [Source 5].\n\n## Recommended Resolution\nThere is currently no supported resolution provided in the documentation. You must first confirm the root cause through the investigation steps above before applying any changes. Do not assume that the `OOMKilled` events are the sole cause of the HTTP 503 errors without further evidence [Source 2].\n\n## Evidence\n*   [Source 1] (Scenario A: API Returns HTTP 503)\n*   [Source 2] (Section 9: Important Technical Findings)\n*   [Source 4] (Section 11: Common Failure Relationships)\n*   [Source 5] (Section 5: Example Hypotheses)\n\n## Limitations\n*   The provided documentation does not contain a specific \"root cause\" confirmation for the combination of `OOMKilled` events and HTTP 503 errors.\n*   It is unknown if the memory pressure is caused by a recent deployment, a memory leak, or an increase in traffic, as this information is not in the provided context.\n*   The documentation explicitly warns against assuming that HTTP 503 errors are caused by a single specific issue (such as memory pressure) without investigation [Source 2].",
+      "fact_coverage": 0.4,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.8,
+      "semantic_matched_facts": [
+        "Memory pressure",
+        "OOMKilled",
+        "Reduced healthy replicas",
+        "503 responses"
+      ],
+      "semantic_missing_facts": [
+        "INC-004"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-024",
+      "question": "A user receives HTTP 401, but their JWT has not expired. What other authentication checks should be performed?",
+      "answer": "## Problem Understanding\nA user is receiving an HTTP 401 error despite their JWT not being expired. You are seeking additional authentication checks to perform to diagnose the cause of this failure.\n\n## Possible Causes\nBased on the provided documentation, the following are possible causes for an HTTP 401 error when the token is not expired:\n\n*   **Invalid Token Signature:** The signature may be invalid, which is distinct from token expiration [Source 1], [Source 2].\n*   **Configuration Mismatch:** There may be a mismatch in the authentication configuration, such as an incorrect token issuer or audience [Source 2].\n*   **Signature Verification Failure:** API instances may lack a compatible verification configuration for the key used to sign the token, which can occur during key rotation [Source 1], [Source 5].\n*   **Missing Authorization Header:** The request may be missing the required Authorization header [Source 2].\n*   **Authentication Service Failure:** The authentication service itself may be experiencing issues [Source 2].\n\n## Troubleshooting Steps\nTo diagnose the HTTP 401 error, perform the following steps in order:\n\n1.  **Verify Authorization Header:** Confirm that the request contains the required Authorization header [Source 2].\n2.  **Inspect Token Claims:** Verify the token's issuer and audience configuration [Source 2]. The API also validates the \"not-before\" claim if present [Source 3].\n3.  **Check Signature Validity:** Ensure the signature is valid. Note that decoding a JWT does not validate its signature [Source 1], [Source 3].\n4.  **Check Verification Configuration:** Ensure the API instance is using the approved signature verification configuration and that it is compatible with the key used to sign the token [Source 1], [Source 3].\n5.  **Review Service Status:** Verify that the authentication service is available and review its logs for errors [Source 2].\n6.  **Review Configuration Changes:** Check for any recent authentication or security configuration changes, including key rotations [Source 2], [Source 5].\n\n## Recommended Resolution\nResolution depends on the specific cause identified during troubleshooting. If a configuration mismatch or signature verification failure is identified, ensure all API instances have compatible verification configurations [Source 5]. If the authentication service is failing, it must be restored [Source 2]. \n\n*Note: Never include signing keys or access tokens in incident reports or application logs [Source 5].*\n\n## Evidence\n*   [Source 1] incident_jwt_signing_key_rotation_failure.md\n*   [Source 2] api_error_troubleshooting_guide.md\n*   [Source 3] authentication_jwt_troubleshooting.md\n*   [Source 5] incident_jwt_signing_key_rotation_failure.md\n\n## Limitations\nThe provided documentation distinguishes between authentication (HTTP 401) and authorization (HTTP 403) [Source 1], [Source 4]. If the issue is actually related to permissions or roles rather than identity, the troubleshooting steps in [Source 4] should be followed. Additionally, the specific logs or commands required to verify the signature or configuration are not provided in the context.",
+      "fact_coverage": 0.5,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Signature validation",
+        "Signing and verification keys",
+        "Issuer and audience",
+        "Token validity is more than expiration"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-025",
+      "question": "What should engineers investigate when PostgreSQL load rises while Redis cache misses increase?",
+      "answer": "## Problem Understanding\nYou are observing a scenario where PostgreSQL load is increasing concurrently with an increase in Redis cache misses. This suggests that the application is falling back to the database more frequently due to the inability to retrieve data from the cache [Source 2], [Source 5].\n\n## Possible Causes\n*Hypotheses (not confirmed root causes):*\n* **Frequent Cache Invalidation:** Cache invalidation may be occurring too frequently [Source 2].\n* **Expired Keys:** Keys may be reaching their expiration time and being removed [Source 2], [Source 5].\n* **Incorrect Key Generation:** The application may be generating keys incorrectly, leading to misses [Source 2].\n* **Recent Cache Flush:** A cache flush would force the application to retrieve data from PostgreSQL, causing a spike in database traffic [Source 3].\n* **Application Changes:** Recent changes to the application may be affecting how it interacts with the cache [Source 2].\n* **Insufficient Capacity:** If the system is relying on database fallback, the increased load may be exceeding PostgreSQL's capacity [Source 4].\n\n## Troubleshooting Steps\n1. **Correlate Metrics:** Compare cache hit/miss metrics with PostgreSQL query volume and API latency to confirm the relationship between the two [Source 1], [Source 2].\n2. **Review Cache Logic:** Investigate expiration policies, invalidation triggers, and key generation logic [Source 1], [Source 2].\n3. **Check for Recent Changes:** Review recent application deployments or configuration changes that might affect cache usage [Source 2].\n4. **Inspect Redis Memory:** Review memory utilization, key growth patterns, and eviction policies to ensure the cache is not evicting data prematurely [Source 2].\n\n## Recommended Resolution\nThe provided documentation does not offer a specific resolution for this issue, as the observations listed are investigation directions rather than confirmed root causes [Source 1]. \n\n**Operational Safety Warnings:**\n* Do **not** flush the Redis cache as a first troubleshooting step, as this will likely increase PostgreSQL load [Source 1], [Source 3].\n* Do **not** increase memory limits without verifying infrastructure capacity and obtaining ownership approval [Source 2].\n* Any actions such as restarting Redis, flushing data, or changing production connection settings require appropriate authorization [Source 3].\n\n## Evidence\n* [Source 1] (Troubleshooting Decision Guide)\n* [Source 2] (High Cache Miss Rate investigation steps)\n* [Source 3] (Operational Safety and impact of cache flushes)\n* [Source 4] (Application Resilience and database fallback)\n* [Source 5] (Definition of Cache Miss)\n\n## Limitations\nThe provided information does not contain specific commands to inspect Redis keys or PostgreSQL query logs. Additionally, it is unknown if the current PostgreSQL instance has sufficient capacity to handle the increased load resulting from the cache misses; this must be verified before relying on database fallback [Source 4].",
+      "fact_coverage": 0.4,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.8,
+      "semantic_matched_facts": [
+        "Cache miss can increase database queries",
+        "Expiration and invalidation",
+        "PostgreSQL query volume",
+        "Validate correlation"
+      ],
+      "semantic_missing_facts": [
+        "Connection pool utilization"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-026",
+      "question": "A queue is growing, workers are healthy, and PostgreSQL query latency is increasing. What possible relationship should be investigated?",
+      "answer": "## Problem Understanding\nYou are observing a growing queue, healthy workers, and increasing PostgreSQL query latency. You are seeking the relationship between these symptoms to identify potential root causes.\n\n## Possible Causes\nBased on the provided documentation, the following relationships should be investigated:\n\n*   **Connection Pool Saturation:** PostgreSQL connection pool saturation can occur even when the database is reachable [Source 2, Source 5]. This condition is known to cause increased API latency [Source 2].\n*   **Slow Queries Holding Connections:** Slow queries increase the duration that database connections remain occupied, which can lead to connection pool saturation [Source 5].\n*   **Dependency Blockage:** Workers may be blocked by slow dependencies, which can result in queue growth and increased job completion times [Source 1].\n*   **Workload/Resource Constraints:** Incoming workload may exceed processing capacity, or resource constraints may be affecting execution [Source 1].\n\n*Note: While these are supported hypotheses, they are not confirmed causes for your specific incident.*\n\n## Troubleshooting Steps\n1.  **Correlate Metrics:** Investigate API latency and database connection utilization together [Source 5].\n2.  **Monitor Connection Acquisition:** Check for connection acquisition timeouts, as these are key indicators of pool saturation [Source 5].\n3.  **Review Database Connections:** Verify if the application is overwhelming the database with connection demand, even if the database itself is available [Source 5].\n4.  **Inspect Worker Dependencies:** Since workers are healthy but the queue is growing, verify if workers are being blocked by slow dependencies [Source 1].\n5.  **Check Resource Utilization:** Review CPU and memory utilization to ensure there are no resource constraints affecting execution [Source 1].\n\n## Recommended Resolution\nThere is insufficient evidence to provide a specific resolution. Do not attempt to restart the database as a first response to connection timeouts, as this is not always appropriate [Source 5]. Any changes to pool sizes must account for all application instances and other database consumers [Source 5].\n\n## Evidence\n*   [Source 1] (Background worker queue processing symptoms and causes)\n*   [Source 2] (Connection pool saturation as a cause for latency)\n*   [Source 5] (Relationship between slow queries, connection pool saturation, and latency)\n\n## Limitations\nIt is unknown if your specific environment is currently experiencing connection pool saturation or if the latency is caused by an external bottleneck. Further investigation into the specific connection acquisition metrics and worker logs is required to confirm the root cause.",
+      "fact_coverage": 0.75,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.75,
+      "semantic_matched_facts": [
+        "Workers may be blocked by dependencies",
+        "Database query latency",
+        "Connection pool utilization"
+      ],
+      "semantic_missing_facts": [
+        "Queue depth and execution duration"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-028",
+      "question": "The API returns HTTP 429 for one customer, while other customers can access the same endpoint. What should be investigated?",
+      "answer": "## Problem Understanding\nA specific customer is receiving HTTP 429 (Too Many Requests) responses from the API, while other customers are able to access the same endpoint successfully.\n\n## Possible Causes\nBased on the provided documentation, the following are possible causes for a single client experiencing HTTP 429 errors:\n\n*   **Exceeded Limits:** The client has exceeded its specific configured request limit [Source 2], [Source 3].\n*   **Traffic Patterns:** The client is generating request bursts within a short time window [Source 2].\n*   **Identity Issues:** Multiple application components are sharing the same client identity, or requests are being incorrectly grouped under a shared identity [Source 2].\n*   **Policy Changes:** A rate-limit policy applicable to this client was recently changed [Source 2].\n*   **Retry Behavior:** The client may be performing immediate repeated retries, which can exacerbate throttling [Source 5].\n\n## Troubleshooting Steps\nTo diagnose the issue, perform the following steps in order:\n\n1.  **Identify the affected endpoint:** Determine which specific API endpoint is returning the 429 error [Source 4].\n2.  **Inspect response headers:** Check the headers for information regarding the rate limit [Source 4]. Note that header availability and naming may vary by endpoint and configuration [Source 2].\n3.  **Identify the client/account:** Confirm the identity of the affected client [Source 4].\n4.  **Review traffic patterns:** Analyze the request frequency and traffic patterns for the affected client [Source 4].\n5.  **Examine client identity grouping:** Verify how requests are grouped by client identity to ensure they are not being incorrectly aggregated [Source 5].\n6.  **Check rate-limit configuration:** Review the specific rate-limit policy applied to this client and compare it against unaffected clients [Source 4], [Source 5].\n\n## Recommended Resolution\nThere is currently no supported resolution. Do not increase rate limits before confirming the source of the throttling [Source 4]. Do not assume the rate limit is incorrectly configured until client identity and traffic distribution have been thoroughly examined [Source 5].\n\n## Evidence\n*   [Source 1]\n*   [Source 2]\n*   [Source 3]\n*   [Source 4]\n*   [Source 5]\n\n## Limitations\nThe provided documentation does not include specific commands or tools to inspect the NGINX Ingress Controller logs or the specific Prometheus/Grafana queries required to monitor these limits. Additionally, the specific rate-limit policy for the affected client is unknown and requires investigation as outlined in the troubleshooting steps.",
+      "fact_coverage": 1.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Client-specific request frequency",
+        "Rate-limit policy",
+        "Client identity",
+        "Response headers",
+        "Compare unaffected clients"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-029",
+      "question": "Two incident reports describe HTTP 503 errors. How should TroubleMap avoid treating both incidents as the same root cause?",
+      "answer": "## Problem Understanding\nYou are seeking guidance on how to avoid incorrectly assuming that two separate incidents involving HTTP 503 errors share the same root cause.\n\n## Possible Causes\nWhile HTTP 503 errors can be caused by several factors, they are not inherently linked to a single root cause. Evidence-supported causes for HTTP 503 errors include:\n*   Failed API readiness probes [Source 1].\n*   Missing Kubernetes endpoints [Source 1].\n*   Ingress controller problems [Source 1].\n*   Application startup failures [Source 1].\n*   Exhausted database connections [Source 1].\n\n## Troubleshooting Steps\nTo avoid assuming a shared root cause, you must perform an independent investigation for each incident by correlating the following metrics:\n1.  **HTTP error rate:** Determine the scope and timing of the errors [Source 1].\n2.  **API pod readiness:** Check if pods are passing readiness probes [Source 1].\n3.  **PostgreSQL connection utilization:** Verify if database connections are exhausted [Source 1].\n4.  **Application error logs:** Review logs for specific failure patterns [Source 1].\n5.  **Deployment timeline:** Check if the errors correlate with recent changes [Source 1].\n\n**Important:** Do not conclude a root cause based on one metric alone [Source 1].\n\n## Recommended Resolution\nThere is no single resolution for HTTP 503 errors. You must investigate the specific service availability and upstream health for each incident [Source 2]. Because HTTP 503 errors can stem from different conditions (e.g., a mismatch between startup behavior and readiness probes [Source 3] versus database exhaustion [Source 1]), you must tailor the remediation to the findings of your specific investigation.\n\n## Evidence\n*   [Source 1] (Monitoring and correlation requirements)\n*   [Source 2] (Distinction between error types and investigation requirements)\n*   [Source 3] (Example of a specific root cause for a 503 incident)\n\n## Limitations\nThe provided knowledge does not contain a specific procedure for \"incident comparison.\" You must rely on the provided diagnostic framework to ensure each incident is evaluated on its own merits. It is unknown if the two incidents you are referencing share any commonalities, as that information was not provided.",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.5,
+      "semantic_matched_facts": [
+        "INC-001 readiness failure",
+        "503 alone does not establish root cause"
+      ],
+      "semantic_missing_facts": [
+        "INC-004 memory pressure",
+        "OOMKilled versus readiness failure"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-031",
+      "question": "What is the difference between HTTP 502, 503, and 504 errors, and what should I investigate for each?",
+      "answer": "## Problem Understanding\nYou are requesting the differences between HTTP 502, 503, and 504 errors and the investigation procedures for each based on company documentation.\n\n## Possible Causes\n\n### HTTP 502 (Bad Gateway)\n*   **Confirmed Symptoms:** Requests fail at the gateway because the upstream response is invalid or unavailable [Source 1].\n*   **Hypothesized Causes:** Upstream application process failure, incorrect upstream service configuration, connection interruption, gateway communication problems, or application pods terminating during traffic handling [Source 1].\n\n### HTTP 503 (Service Unavailable)\n*   **Confirmed Symptoms:** The service is unavailable. It is distinct from HTTP 429 (Too Many Requests) [Source 2].\n*   **Hypothesized Causes:** Failed API readiness probes, missing Kubernetes endpoints, Ingress controller problems, application startup failures, or exhausted database connections [Source 4].\n\n### HTTP 504 (Gateway Timeout)\n*   **Status:** The provided documentation does not define the symptoms or causes for HTTP 504 errors.\n\n## Troubleshooting Steps\n\n### For HTTP 502\n1.  Inspect NGINX Ingress logs [Source 1].\n2.  Verify the upstream Kubernetes service [Source 1].\n3.  Check endpoint availability [Source 1].\n4.  Inspect API pod status [Source 1].\n5.  Review container restart events [Source 1].\n6.  Verify network connectivity between the gateway and the API [Source 1].\n\n### For HTTP 503\n1.  Correlate the HTTP error rate with the deployment timeline [Source 4].\n2.  Check API pod readiness [Source 4].\n3.  Check PostgreSQL connection utilization [Source 4].\n4.  Review application error logs [Source 4].\n5.  Investigate service availability and upstream health [Source 2].\n\n### For HTTP 504\n*   The provided documentation does not contain troubleshooting steps for HTTP 504.\n\n## Recommended Resolution\nThe provided evidence does not contain specific resolution procedures for these errors. When investigating 5xx errors, engineers should monitor metrics such as API latency, pod restarts, CPU/memory utilization, and database connection pool saturation for at least 15 minutes post-deployment [Source 3]. Do not conclude a root cause based on one metric alone [Source 4].\n\n## Evidence\n*   [Source 1]: api_error_troubleshooting_guide.md\n*   [Source 2]: api_rate_limiting_traffic_management.md\n*   [Source 3]: production_deployment_runbook.md\n*   [Source 4]: monitoring_alerting_guide.md\n\n## Limitations\n*   **HTTP 504:** The provided knowledge base does not contain information regarding the definition, causes, or troubleshooting steps for HTTP 504 errors.\n*   **General:** The documentation does not provide specific \"fix\" commands or configuration changes; it focuses on diagnostic and monitoring procedures. Any production changes must follow standard escalation and approval processes [Source 5].",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.75,
+      "semantic_matched_facts": [
+        "502 means invalid upstream response",
+        "503 means service unavailable",
+        "Investigations differ by error type"
+      ],
+      "semantic_missing_facts": [
+        "504 means upstream timeout"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-032",
+      "question": "How can I distinguish an application readiness failure after deployment from a pod running out of memory?",
+      "answer": "## Problem Understanding\nYou are seeking a method to distinguish between an application readiness failure following a deployment and a pod experiencing an out-of-memory (OOM) event.\n\n## Possible Causes\nBased on the provided documentation, the following causes are identified for deployment-related availability issues:\n\n*   **Readiness Failure (Hypothesis):** The application is running but not yet ready to serve traffic, often due to initialization delays (e.g., database connection setup) or misconfigured readiness probes [Source 2], [Source 4], [Source 5].\n*   **Application Startup Failure (Hypothesis):** The container fails to start or crashes during the initialization phase [Source 1], [Source 3].\n\n**Note:** The provided documentation does not contain information regarding the specific symptoms or diagnostic indicators for \"pod running out of memory.\" Therefore, distinguishing this from a readiness failure using only the supplied knowledge is currently not possible.\n\n## Troubleshooting Steps\nTo investigate readiness failures, follow these diagnostic steps:\n\n1.  **Check Kubernetes Pod Status:** Verify the current state of the pods [Source 1].\n2.  **Inspect Readiness and Restarts:** Review pod readiness status and check restart counts [Source 1], [Source 3].\n3.  **Review Logs:** Examine API container logs for startup errors [Source 1], [Source 3].\n4.  **Check Endpoints:** Inspect Kubernetes service endpoints to see if the Ingress has healthy backend endpoints available [Source 3].\n5.  **Analyze Probe Events:** Review readiness probe events to determine if they are failing [Source 3].\n6.  **Verify Dependencies:** Check the availability of upstream dependencies, such as PostgreSQL and Redis [Source 1], [Source 3].\n\n## Recommended Resolution\nIf a readiness failure is confirmed to be caused by initialization delays (such as database connection timing), the documented resolution involves:\n*   Restoring the previous stable application version [Source 4].\n*   Correcting the startup readiness configuration (e.g., adjusting the initial delay) [Source 2], [Source 4].\n\n*Note: Do not perform production changes without documented approval or following established escalation instructions [Source 3].*\n\n## Evidence\n*   [Source 1] production_deployment_runbook.md\n*   [Source 2] incident_api_503_postmortem.md (Chunk 8)\n*   [Source 3] operational_troubleshooting_escalation_sop.md\n*   [Source 4] incident_api_503_postmortem.md (Chunk 1)\n*   [Source 5] incident_api_503_postmortem.md (Chunk 3)\n\n## Limitations\nThe provided knowledge base does not contain information regarding how to identify or diagnose an \"out of memory\" (OOM) condition in a Kubernetes pod. Consequently, I cannot provide a comparison or a method to distinguish it from a readiness failure. Additional documentation regarding memory metrics or OOM-specific error codes is required.",
+      "fact_coverage": 0.25,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.5,
+      "semantic_matched_facts": [
+        "Readiness probe failures indicate readiness problems",
+        "Inspect pod events and application logs"
+      ],
+      "semantic_missing_facts": [
+        "OOMKilled is evidence of memory-related termination",
+        "Running but unready does not prove OOM"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-033",
+      "question": "Redis is returning stale cached information after a PostgreSQL record was updated. How should I investigate and resolve this?",
+      "answer": "## Problem Understanding\nYou are experiencing stale cached information in Redis, where API responses do not reflect recent updates made to the corresponding PostgreSQL records [Source 2].\n\n## Possible Causes\n*   **Invalidation Failure:** The application may not be correctly invalidating or updating the cache when the source data in PostgreSQL is modified [Source 1].\n*   **Expiration Policy:** The cache key may have an expiration time that is too long, causing it to persist beyond the point of data relevance [Source 1].\n*   **Logic Error:** The application logic responsible for updating or clearing the cache upon a database write may be failing or missing [Source 2].\n\n*Note: These are hypotheses based on common symptoms; they are not confirmed root causes [Source 4].*\n\n## Troubleshooting Steps\nFollow these steps in order to diagnose the issue:\n\n1.  **Identify the affected key:** Determine the specific Redis key associated with the stale data [Source 2].\n2.  **Verify source data:** Confirm the current value in the PostgreSQL record to ensure it is indeed newer than the cached value [Source 2].\n3.  **Compare values:** Compare the Redis value directly against the PostgreSQL record to confirm the discrepancy [Source 4].\n4.  **Check expiration policy:** Review the expiration policy configured for the identified key [Source 2].\n5.  **Review invalidation logic:** Inspect the application code to verify how and when the cache is invalidated or updated when PostgreSQL records are modified [Source 2].\n6.  **Inspect recent changes:** Review recent application deployments or code changes that may have impacted cache management [Source 2].\n\n## Recommended Resolution\nThe provided documentation does not specify a single resolution. However, you must confirm the source-of-truth data in PostgreSQL before manually modifying or invalidating any cache entries [Source 2]. **Do not flush Redis as a first troubleshooting step** [Source 4].\n\n## Evidence\n*   [Source 1] (Cache invalidation and expiration practices)\n*   [Source 2] (Symptoms and investigation steps for stale data)\n*   [Source 4] (Troubleshooting decision guide and warning against flushing)\n\n## Limitations\nThe provided documentation does not contain specific commands to inspect Redis keys or specific code patterns for cache invalidation. Further investigation into your specific application's codebase is required to determine why the invalidation logic is not triggering as expected.",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "PostgreSQL is the persistent source of truth",
+        "Redis stores cached data",
+        "Investigate cache invalidation and expiration",
+        "Avoid unapproved full cache flushes"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-034",
+      "question": "Our background worker retries failed jobs, but some jobs appear to execute their side effects more than once. What should we investigate?",
+      "answer": "## Problem Understanding\nYou are observing duplicate side effects (such as repeated notifications, report generation, or record updates) from background jobs that are being retried [Source 1].\n\n## Possible Causes\nBased on the provided documentation, the following are possible explanations for duplicate job executions:\n*   **Retry after an uncertain execution outcome:** The system may be retrying jobs where the success of the initial execution was not confirmed [Source 1].\n*   **Worker interruption:** The worker may be interrupted before it can acknowledge the completion of a job [Source 1].\n*   **Duplicate job submission:** The same job may be submitted to the queue more than once [Source 1].\n*   **Missing idempotency:** The application may lack the necessary controls to handle repeated executions of the same job safely [Source 1].\n\n*Note: These are possible explanations, not confirmed root causes [Source 3].*\n\n## Troubleshooting Steps\nTo diagnose the cause of duplicate operations, perform the following steps:\n\n1.  **Inspect Retries:** Review logs to determine if the jobs are being retried and identify the reason for the initial failure [Source 3].\n2.  **Check for Duplicate Submissions:** Investigate whether the same job is being submitted to the queue multiple times before taking action on queue entries [Source 3, Source 5].\n3.  **Review Idempotency:** Evaluate the job handler logic to determine if it is designed to be idempotent [Source 3, Source 5].\n4.  **Analyze Execution Context:** Compare job arrival rates, completion rates, execution duration, worker utilization, and dependency latency to identify patterns [Source 1].\n\n## Recommended Resolution\nThe documentation suggests the following practices to mitigate duplicate side effects:\n*   Assign unique job identifiers to track execution attempts [Source 5].\n*   Implement application-level idempotency controls within job handlers [Source 1, Source 5].\n*   Do not assume the queue provides exactly-once execution guarantees [Source 5].\n\n*Note: Do not increase worker replicas without first considering the capacity of downstream databases and services [Source 1].*\n\n## Evidence\n*   [Source 1] (Symptoms and possible explanations for duplicate processing)\n*   [Source 3] (Troubleshooting decision guide for duplicate operations)\n*   [Source 5] (Recommended practices for handling duplicate operations)\n\n## Limitations\nThe provided information does not include specific commands to query your logs or database, nor does it provide a specific toolset for verifying idempotency in your current codebase. Further investigation into your specific application logs and job handler code is required to confirm which of the possible causes is responsible for your specific incident.",
+      "fact_coverage": 0.25,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.75,
+      "semantic_matched_facts": [
+        "Retries can repeat side effects",
+        "Check whether processing is idempotent",
+        "Documentation does not specify an exact implementation"
+      ],
+      "semantic_missing_facts": [
+        "Investigate job state transitions"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-035",
+      "question": "We have investigated an incident but cannot confirm the root cause. What information should we include when handing it over to another team?",
+      "answer": "## Problem Understanding\nYou are seeking the required information to include when handing over an incident to another team when the root cause has not been confirmed.\n\n## Possible Causes\n*   **Hypothesis:** The incident requires escalation because the root cause cannot be established [Source 4].\n\n## Troubleshooting Steps\nTo prepare for an incident handoff, ensure the following information is compiled:\n\n1.  **Gather Incident Metadata:** Document the Incident ID, Severity (SEV-1 to SEV-4), Environment, Affected Service/Endpoint, and the approximate Start Time (including timezone) [Source 5].\n2.  **Document Symptoms and Impact:** Clearly describe the observed errors and the impact on users [Source 5].\n3.  **Record Contextual Changes:** Note any recent deployments or configuration changes [Source 5].\n4.  **Compile Evidence:** Include relevant logs, metrics, and events [Source 5]. Specifically, include correlation IDs and relevant log references [Source 1].\n5.  **Summarize Actions Taken:** Detail the troubleshooting steps already performed to avoid duplication of effort [Source 5].\n6.  **Define Current Status and Needs:** State whether the incident is active, mitigated, or resolved, and specify the assistance required from the receiving team [Source 5].\n\n## Recommended Resolution\nWhen handing over an incident, you must strictly adhere to the following security and documentation standards:\n*   **Do not include** passwords, access tokens, or other secrets in the handoff documentation [Source 1].\n*   **Distinguish** between observed facts, hypotheses, and confirmed root causes in your documentation [Source 1].\n*   If the root cause cannot be established, escalation is required [Source 4].\n\n## Evidence\n*   [Source 1] operational_troubleshooting_escalation_sop.md\n*   [Source 4] operational_troubleshooting_escalation_sop.md\n*   [Source 5] operational_troubleshooting_escalation_sop.md\n\n## Limitations\nThe provided documentation does not specify the exact communication channel (e.g., email, ticketing system, or chat) to be used for the handoff, only the required fields and standards. Ensure you follow your specific team's internal protocols for the delivery of this information.",
+      "fact_coverage": 0.0,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "Include impact and affected services",
+        "Include timestamps and collected evidence",
+        "Record checks and actions already performed",
+        "Separate facts, hypotheses, and unknowns"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-039",
+      "question": "After a production deployment, the API starts returning 503 errors. What safe checks should we perform before deciding to roll back?",
+      "answer": "## Problem Understanding\nFollowing a production deployment, the API is returning HTTP 503 errors. You are seeking safe diagnostic steps to perform before initiating a rollback.\n\n## Possible Causes\n*Hypotheses (require verification):*\n*   **Application pods are not ready:** Pods may be running but failing readiness probes [Source 3], [Source 5].\n*   **Ingress routing issues:** The ingress may have no healthy endpoints to route traffic to [Source 2], [Source 5].\n*   **Application startup failure:** Containers may be crashing or failing to initialize [Source 5].\n*   **Database unavailability or connection issues:** Database initialization delays or connection pool saturation [Source 1], [Source 3], [Source 5].\n*   **Upstream service availability:** Issues with dependencies the API relies upon [Source 2].\n\n## Troubleshooting Steps\nPerform the following diagnostic steps using Grafana dashboards and Elasticsearch logs [Source 1]:\n\n1.  **Check Pod Readiness:** Verify if the API pods are actually ready to serve traffic, as \"running\" status does not guarantee readiness [Source 3], [Source 5]. Check readiness probe events [Source 5].\n2.  **Inspect Ingress and Endpoints:** Investigate ingress routing and verify the status of Kubernetes service endpoints to ensure they are healthy [Source 2], [Source 5].\n3.  **Review Container Logs and Restarts:** Check for unexpected container restarts and review logs for startup failures [Source 1], [Source 5].\n4.  **Monitor Resource and Connection Metrics:** Check for database connection pool saturation, CPU/memory pressure, and background job failures [Source 1], [Source 5].\n5.  **Compare Deployments:** Compare the current deployment configuration against the previous stable version [Source 2].\n\n## Recommended Resolution\nThe provided evidence does not support a specific resolution (such as a configuration change) at this time. A hypothesis must not be treated as a confirmed root cause until supporting evidence is available [Source 5]. If the investigation confirms a deployment failure, follow established escalation procedures for a rollback [Source 4], [Source 5].\n\n## Evidence\n*   [Source 1]: `production_deployment_runbook.md`\n*   [Source 2]: `api_error_troubleshooting_guide.md`\n*   [Source 3]: `incident_api_503_postmortem.md` (Chunk 3)\n*   [Source 4]: `incident_api_503_postmortem.md` (Chunk 7)\n*   [Source 5]: `operational_troubleshooting_escalation_sop.md`\n\n## Limitations\nThe provided documentation does not contain specific commands to execute for these checks. Furthermore, while a rollback is a documented recovery action [Source 4], the specific criteria for *when* to trigger that rollback (beyond the existence of an incident) are not explicitly defined in the provided text. Additional investigation into the specific error logs is required to confirm the root cause.",
+      "fact_coverage": 0.2,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 0.8,
+      "semantic_matched_facts": [
+        "Inspect deployment status and recent changes",
+        "Check pod readiness and ingress endpoints",
+        "Inspect startup logs and dependency health",
+        "Use documented rollback procedure"
+      ],
+      "semantic_missing_facts": [
+        "Avoid unapproved production changes"
+      ],
+      "semantic_evaluation_status": "completed"
+    },
+    {
+      "question_id": "TM-EVAL-040",
+      "question": "A client reports HTTP 429 errors while other users report intermittent HTTP 503 errors. Are these likely the same problem?",
+      "answer": "## Problem Understanding\nA client is reporting HTTP 429 (Too Many Requests) errors, while other users are reporting intermittent HTTP 503 (Service Unavailable) errors. You are inquiring if these symptoms share the same root cause.\n\n## Possible Causes\nBased on the provided documentation, it is **not** likely that these are the same problem.\n\n*   **Confirmed Fact:** HTTP 429 and HTTP 503 represent different conditions, and the documentation explicitly states not to apply the same remediation to both [Source 2].\n*   **Hypothesis for HTTP 429:** This is typically caused by a client exceeding configured rate limits, request bursts, retry loops, or incorrect rate-limit configuration [Source 1], [Source 5].\n*   **Hypothesis for HTTP 503:** This is typically related to service availability, upstream health, or infrastructure issues (e.g., Kubernetes readiness probe failures or deployment issues) [Source 2], [Source 3].\n\n## Troubleshooting Steps\nBecause these are distinct issues, they must be investigated separately:\n\n**For HTTP 429 Errors:**\n1.  Identify the specific affected client or API key [Source 5].\n2.  Inspect the request frequency and traffic patterns for that client [Source 2], [Source 5].\n3.  Review the rate-limit configuration and policy scope [Source 5].\n4.  Check for automated retry loops and verify if the client respects the `Retry-After` header [Source 5].\n\n**For HTTP 503 Errors:**\n1.  Investigate service availability and upstream health [Source 2].\n2.  Check for recent deployments, as 503s may be linked to pod readiness probe failures or deployment-related issues [Source 3].\n3.  Monitor API error rates in Grafana [Source 3].\n\n## Recommended Resolution\nThere is no single resolution for both errors. You must address the rate-limiting policy for the 429 errors and investigate service/infrastructure health for the 503 errors [Source 2]. Do not apply the same remediation to both [Source 2].\n\n## Evidence\n*   [Source 1]: Symptoms and causes of HTTP 429.\n*   [Source 2]: Distinction between 429 and 503; investigation directions.\n*   [Source 3]: Symptoms of HTTP 503 (deployment/readiness probe related).\n*   [Source 5]: Troubleshooting procedure for HTTP 429.\n\n## Limitations\nThe provided documentation does not contain information regarding the specific infrastructure or environment where these errors are occurring, nor does it provide logs to correlate the timing of these specific reports. Further investigation into the specific API endpoints and the timing of the reports is required to determine if there is any coincidental relationship between the two issues.",
+      "fact_coverage": 0.2,
+      "citation_present": true,
+      "citation_validity": 1.0,
+      "all_citations_valid": true,
+      "invalid_citations": [],
+      "source_count": 5,
+      "semantic_fact_coverage": 1.0,
+      "semantic_matched_facts": [
+        "429 indicates rate limiting",
+        "503 indicates service unavailability",
+        "Investigate client and rate-limit policy for 429",
+        "Investigate backend health for 503",
+        "Do not assume a shared root cause"
+      ],
+      "semantic_missing_facts": [],
+      "semantic_evaluation_status": "completed"
+    }
+  ]
+}
